@@ -147,6 +147,20 @@
     reelVids.forEach(function (v) { rio.observe(v); });
   }
 
+  /* ---------- carrossel de avaliações ---------- */
+  var revList = d.querySelector('[data-revs]');
+  if (revList) (function () {
+    var prev = d.querySelector('[data-rev-prev]'), next = d.querySelector('[data-rev-next]');
+    function step() { var c = revList.querySelector('.rev'); return c ? c.getBoundingClientRect().width + 20 : 300; }
+    function upd() {
+      prev.disabled = revList.scrollLeft < 8;
+      next.disabled = revList.scrollLeft + revList.clientWidth > revList.scrollWidth - 8;
+    }
+    prev.addEventListener('click', function () { revList.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { revList.scrollBy({ left: step(), behavior: 'smooth' }); });
+    revList.addEventListener('scroll', upd, { passive: true }); W.addEventListener('resize', upd); upd();
+  })();
+
   /* ---------- simulação Full Face ---------- */
   /* regiões desenhadas sobre a foto (viewBox 400x500, mesmo formato 4:5 da imagem) */
   var ZONES = [

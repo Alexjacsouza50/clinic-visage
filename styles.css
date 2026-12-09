@@ -345,6 +345,27 @@ svg{display:block}
   .reel__go{opacity:1;transform:none}
 }
 
+/* cards de avaliações */
+.revs{position:relative;margin-top:24px;max-width:calc(var(--wrap) + var(--pad)*2)}
+@media (min-width:901px){.revs{padding-inline:0}}
+.revs__list{list-style:none;margin:0 0 -30px;padding:4px 2px 48px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.revs__list::-webkit-scrollbar{display:none}
+.rev{scroll-snap-align:start;display:flex;flex-direction:column;gap:18px;padding:30px 30px 26px;border-radius:28px;background:#fff;border:1px solid rgba(58,43,35,.08);box-shadow:0 24px 50px -38px rgba(58,43,35,.5)}
+.rev .stars{font-size:1rem;letter-spacing:3px}
+.rev__q{margin:0;font-size:1rem;line-height:1.7;color:var(--ink)}
+.rev__who{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.rev__av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--caramelo);font-family:var(--serif);font-size:1.15rem}
+.rev__who strong{display:block;font-weight:600;font-size:.95rem;color:var(--cacau)}
+.rev__who small{display:block;font-size:.78rem;color:var(--soft)}
+.revs__nav{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.revs__btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(58,43,35,.16);background:transparent;color:var(--cacau);font-size:1.6rem;line-height:1;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.revs__btn:hover{background:var(--cacau);color:#fff}
+.revs__btn:disabled{opacity:.3;pointer-events:none}
+@media (max-width:900px){
+  .revs__list{grid-auto-columns:82%;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .revs__nav{display:none}
+}
+
 /* redes no rodapé */
 .foot__social{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(58,43,35,.18);text-decoration:none;font-weight:500;color:var(--cacau);transition:background .3s,color .3s,border-color .3s}
