@@ -139,7 +139,7 @@
   var sim = d.querySelector('[data-sim]');
   if (sim) (function () {
     var face = sim.querySelector('[data-face]');
-    var chosenBox = sim.querySelector('[data-chosen]'), empty = sim.querySelector('[data-empty]'), allBtn = sim.querySelector('[data-all]');
+    var zoneBox = sim.querySelector('[data-zones]'), empty = sim.querySelector('[data-empty]'), allBtn = sim.querySelector('[data-all]');
     var bars = sim.querySelectorAll('.sim__bars i'), count = sim.querySelector('[data-sim-count]');
     var steps = sim.querySelectorAll('[data-step]');
     var sel = {}, step = 1;
@@ -151,21 +151,25 @@
       b.addEventListener('click', function () { toggle(z[0]); });
       face.appendChild(b); return b;
     });
+    var rows = ZONES.map(function (z, i) {
+      var r = d.createElement('button');
+      r.type = 'button'; r.className = 'zone'; r.setAttribute('aria-pressed', 'false');
+      r.textContent = z[3];
+      r.addEventListener('click', function () { toggle(z[0]); });
+      ['mouseenter', 'focus'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.add('is-hint'); }); });
+      ['mouseleave', 'blur'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.remove('is-hint'); }); });
+      zoneBox.appendChild(r); return r;
+    });
     function toggle(k) { sel[k] = !sel[k]; if (step !== 1) show(1); paint(); }
     function picked() { return ZONES.filter(function (z) { return sel[z[0]]; }); }
     function paint() {
-      ZONES.forEach(function (z, i) { pts[i].setAttribute('aria-pressed', String(!!sel[z[0]])); });
-      var on = picked();
-      chosenBox.innerHTML = '';
-      on.forEach(function (z) {
-        var t = d.createElement('button');
-        t.type = 'button'; t.className = 'tag'; t.setAttribute('aria-label', 'Tirar ' + z[3]);
-        t.innerHTML = '<span></span><svg aria-hidden="true"><use href="#i-x"/></svg>';
-        t.firstChild.textContent = z[3];
-        t.addEventListener('click', function () { toggle(z[0]); });
-        chosenBox.appendChild(t);
+      ZONES.forEach(function (z, i) {
+        var v = String(!!sel[z[0]]);
+        pts[i].setAttribute('aria-pressed', v); rows[i].setAttribute('aria-pressed', v);
       });
-      empty.hidden = on.length > 0;
+      var on = picked();
+      empty.textContent = !on.length ? 'Nenhuma área marcada ainda.' : on.length === ZONES.length ? 'O rosto todo marcado.' : on.length === 1 ? '1 área marcada.' : on.length + ' áreas marcadas.';
+      empty.classList.toggle('is-on', on.length > 0);
       allBtn.textContent = on.length === ZONES.length ? 'Desmarcar tudo' : 'Quero o rosto todo';
     }
     function show(n) {
