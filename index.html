@@ -51,8 +51,12 @@
 
 <!-- Abertura curta: só na primeira visita, some sozinha mesmo se o JS falhar -->
 <div class="loader" aria-hidden="true" data-loader>
-  <img class="loader__mark" src="img/logo-mark.png" alt="" width="240" height="217">
-  <span class="loader__line"><i></i></span>
+  <div class="loader__in">
+    <span class="loader__mark"><img src="img/logo-mark.png" alt="" width="240" height="217"><i class="loader__shine"></i></span>
+    <img class="loader__word" src="img/logo-text-dark.png" alt="" width="371" height="210">
+    <span class="loader__line"><i></i></span>
+    <p class="loader__tag">Full Face com a Dra. Sabrina Alves</p>
+  </div>
 </div>
 
 <header class="top" data-top>
@@ -274,25 +278,49 @@
         <div class="pcard__top"><span class="pcard__n">01</span><svg class="pcard__ic" viewBox="0 0 120 120" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M70 12c-18 2-30 18-30 36 0 6-8 14-10 20 4 2 8 2 8 6s-2 6 0 8 4 2 4 6-2 8 2 10c4 2 14 2 22 0 4 10 6 14 6 18"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M70 12c16 2 26 14 28 30"/><circle fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" cx="62" cy="56" r="3"/><circle fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" cx="50" cy="84" r="3"/><circle fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" cx="70" cy="96" r="3"/></svg></div>
         <h3>Harmonização</h3>
         <p class="pcard__sub">Facial e corporal</p>
-        <ul class="pcard__chips"><li>Preenchimento com ácido hialurônico</li><li>Toxina botulínica</li><li>Bioestimuladores de colágeno</li><li>Rinomodelação</li><li>Fios de sustentação</li><li>Skinbooster e mesoterapia</li><li>Microagulhamento, peelings e tecnologias</li><li>Harmonização corporal</li></ul>
-        <details class="pcard__more"><summary>Ver o que é cada um</summary><dl><div><dt>Preenchimento com ácido hialurônico</dt><dd>Reposição pontual de volume e definição de contornos.</dd></div><div><dt>Toxina botulínica</dt><dd>Suaviza linhas de expressão ao reduzir a contração de certos músculos.</dd></div><div><dt>Bioestimuladores de colágeno</dt><dd>Estimulam a própria pele a produzir colágeno, de forma gradual.</dd></div><div><dt>Rinomodelação</dt><dd>Preenchimento para ajustar o formato do nariz, sem cirurgia.</dd></div><div><dt>Fios de sustentação</dt><dd>Fios inseridos sob a pele para dar sustentação a regiões do rosto.</dd></div><div><dt>Skinbooster e mesoterapia</dt><dd>Microaplicações que hidratam e melhoram a qualidade da pele.</dd></div><div><dt>Microagulhamento, peelings e tecnologias</dt><dd>Recursos para renovar a pele. A escolha depende do tipo de pele e do objetivo.</dd></div><div><dt>Harmonização corporal</dt><dd>Cuidados para o contorno e a qualidade da pele do corpo, definidos na avaliação.</dd></div></dl></details>
+        <div class="pcard__list">
+          <details><summary>Preenchimento com ácido hialurônico</summary><p>Reposição pontual de volume e definição de contornos.</p></details>
+          <details><summary>Toxina botulínica</summary><p>Suaviza linhas de expressão ao reduzir a contração de certos músculos.</p></details>
+          <details><summary>Bioestimuladores de colágeno</summary><p>Estimulam a própria pele a produzir colágeno, de forma gradual.</p></details>
+          <details><summary>Rinomodelação</summary><p>Preenchimento para ajustar o formato do nariz, sem cirurgia.</p></details>
+          <details><summary>Fios de sustentação</summary><p>Fios inseridos sob a pele para dar sustentação a regiões do rosto.</p></details>
+          <details><summary>Skinbooster e mesoterapia</summary><p>Microaplicações que hidratam e melhoram a qualidade da pele.</p></details>
+          <details><summary>Microagulhamento, peelings e tecnologias</summary><p>Recursos para renovar a pele. A escolha depende do tipo de pele e do objetivo.</p></details>
+          <details><summary>Harmonização corporal</summary><p>Cuidados para o contorno e a qualidade da pele do corpo, definidos na avaliação.</p></details>
+        </div>
       </article>
       <article class="pcard" data-draw>
         <div class="pcard__top"><span class="pcard__n">02</span><svg class="pcard__ic" viewBox="0 0 120 120" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M18 64c12-18 28-26 42-26s30 8 42 26"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M18 64c12 12 28 18 42 18s30-6 42-18"/><circle fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" cx="60" cy="62" r="11"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M24 40c12-10 24-14 36-14s24 4 36 14" stroke-dasharray="0.03 0.025"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M40 88l-4 8M60 92v9M80 88l4 8"/></svg></div>
         <h3>Cirurgias da face</h3>
         <p class="pcard__sub">Com planejamento individual</p>
-        <ul class="pcard__chips"><li>Blefaroplastia</li><li>Bichectomia</li><li>Lipoaspiração de papada</li><li>Lip lift</li><li>Otoplastia</li><li>Frontoplastia</li><li>Lifting de pescoço</li><li>Lifting facial</li><li>Rinoplastia</li></ul>
-        <details class="pcard__more"><summary>Ver o que é cada um</summary><dl><div><dt>Blefaroplastia</dt><dd>Cirurgia das pálpebras, para excesso de pele e bolsas de gordura.</dd></div><div><dt>Bichectomia</dt><dd>Remove parte da bola de Bichat, a gordura das bochechas, para afinar o rosto.</dd></div><div><dt>Lipoaspiração de papada</dt><dd>Remove gordura localizada abaixo do queixo.</dd></div><div><dt>Lip lift</dt><dd>Ajusta a distância entre o nariz e o lábio superior.</dd></div><div><dt>Otoplastia</dt><dd>Reposiciona ou remodela as orelhas.</dd></div><div><dt>Frontoplastia</dt><dd>Cirurgia da testa, que atua na posição das sobrancelhas.</dd></div><div><dt>Lifting de pescoço</dt><dd>Trata a flacidez e o excesso de pele do pescoço.</dd></div><div><dt>Lifting facial</dt><dd>Reposiciona os tecidos do rosto. É realizado em hospital.</dd></div><div><dt>Rinoplastia</dt><dd>Remodela o nariz, por motivo estético ou funcional.</dd></div></dl></details>
+        <div class="pcard__list">
+          <details><summary>Blefaroplastia</summary><p>Cirurgia das pálpebras, para excesso de pele e bolsas de gordura.</p></details>
+          <details><summary>Bichectomia</summary><p>Remove parte da bola de Bichat, a gordura das bochechas, para afinar o rosto.</p></details>
+          <details><summary>Lipoaspiração de papada</summary><p>Remove gordura localizada abaixo do queixo.</p></details>
+          <details><summary>Lip lift</summary><p>Ajusta a distância entre o nariz e o lábio superior.</p></details>
+          <details><summary>Otoplastia</summary><p>Reposiciona ou remodela as orelhas.</p></details>
+          <details><summary>Frontoplastia</summary><p>Cirurgia da testa, que atua na posição das sobrancelhas.</p></details>
+          <details><summary>Lifting de pescoço</summary><p>Trata a flacidez e o excesso de pele do pescoço.</p></details>
+          <details><summary>Lifting facial</summary><p>Reposiciona os tecidos do rosto. É realizado em hospital.</p></details>
+          <details><summary>Rinoplastia</summary><p>Remodela o nariz, por motivo estético ou funcional.</p></details>
+        </div>
       </article>
       <article class="pcard" data-draw>
         <div class="pcard__top"><span class="pcard__n">03</span><svg class="pcard__ic" viewBox="0 0 120 120" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M16 54c14 6 30 8 44 8s30-2 44-8"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M16 54c10 26 26 38 44 38s34-12 44-38"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M32 61v14M46 63v18M60 64v19M74 63v18M88 61v14"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M20 48c12-10 26-14 40-14s28 4 40 14"/></svg></div>
         <h3>Odontologia</h3>
         <p class="pcard__sub">Da saúde à estética do sorriso</p>
-        <ul class="pcard__chips"><li>Limpeza</li><li>Endodontia</li><li>Periodontia</li><li>Cirurgia oral</li><li>Prótese e reabilitação</li><li>Ortodontia</li><li>Clareamento, facetas e lentes de contato</li></ul>
-        <details class="pcard__more"><summary>Ver o que é cada um</summary><dl><div><dt>Limpeza</dt><dd>Remoção de placa e tártaro para manter gengiva e dentes saudáveis.</dd></div><div><dt>Endodontia</dt><dd>Tratamento de canal.</dd></div><div><dt>Periodontia</dt><dd>Cuidado com a gengiva e os tecidos que sustentam os dentes.</dd></div><div><dt>Cirurgia oral</dt><dd>Extrações e remoção de dentes inclusos, como o siso.</dd></div><div><dt>Prótese e reabilitação</dt><dd>Reposição de dentes e recuperação da mordida e do sorriso.</dd></div><div><dt>Ortodontia</dt><dd>Alinhamento dos dentes e correção da mordida.</dd></div><div><dt>Clareamento, facetas e lentes de contato</dt><dd>Cuidados estéticos para a cor e o formato dos dentes.</dd></div></dl></details>
+        <div class="pcard__list">
+          <details><summary>Limpeza</summary><p>Remoção de placa e tártaro para manter gengiva e dentes saudáveis.</p></details>
+          <details><summary>Endodontia</summary><p>Tratamento de canal.</p></details>
+          <details><summary>Periodontia</summary><p>Cuidado com a gengiva e os tecidos que sustentam os dentes.</p></details>
+          <details><summary>Cirurgia oral</summary><p>Extrações e remoção de dentes inclusos, como o siso.</p></details>
+          <details><summary>Prótese e reabilitação</summary><p>Reposição de dentes e recuperação da mordida e do sorriso.</p></details>
+          <details><summary>Ortodontia</summary><p>Alinhamento dos dentes e correção da mordida.</p></details>
+          <details><summary>Clareamento, facetas e lentes de contato</summary><p>Cuidados estéticos para a cor e o formato dos dentes.</p></details>
+        </div>
       </article>
     </div>
-    <p class="fine">Resultados variam de pessoa para pessoa. Toda indicação é feita em avaliação presencial.</p>
+    <p class="fine">Toque em um procedimento para ver o que é. Resultados variam de pessoa para pessoa, e toda indicação é feita em avaliação presencial.</p>
   </div>
 </section>
 
@@ -319,7 +347,7 @@
       <li class="rev">
         <p class="stars" aria-label="5 estrelas">★★★★★</p>
         <blockquote class="rev__q">Fiz alguns procedimentos e fiquei muito feliz com a minha escolha. Amei me olhar no espelho e ver um resultado tão delicado, que realçou meus traços e ficou com a minha cara. E o carinho com que ela me atendeu fez toda a diferença. Dá pra sentir o cuidado dela em cada detalhe. Obrigada por me deixar tão à vontade e por fazer tudo com tanto capricho. Recomendo de coração! Ansiosa pros próximos.</blockquote>
-        <p class="rev__who"><span class="rev__av" aria-hidden="true">A</span><span><strong>Amanda Santos</strong><small>Avaliação no Google</small></span></p>
+        <p class="rev__who"><img class="rev__av" src="img/rev/amanda.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Amanda Santos</strong><small>Avaliação no Google</small></span></p>
       </li>
       <li class="rev">
         <p class="stars" aria-label="5 estrelas">★★★★★</p>
@@ -329,17 +357,22 @@
       <li class="rev">
         <p class="stars" aria-label="5 estrelas">★★★★★</p>
         <blockquote class="rev__q">Atendimento impecável! Trabalho de excelente qualidade, feito com muito capricho e profissionalismo. Produtos de ótima qualidade e marcas excelentes. Atendimento maravilhoso, desde o início até o resultado final. Superou minhas expectativas! Recomendo de olhos fechados. Nota 10!</blockquote>
-        <p class="rev__who"><span class="rev__av" aria-hidden="true">C</span><span><strong>Clara Oliveira</strong><small>Avaliação no Google</small></span></p>
+        <p class="rev__who"><img class="rev__av" src="img/rev/clara.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Clara Oliveira</strong><small>Avaliação no Google</small></span></p>
       </li>
       <li class="rev">
         <p class="stars" aria-label="5 estrelas">★★★★★</p>
         <blockquote class="rev__q">Melhor profissional que encontrei na vida! E eu sou MUITO chato, MUITO exigente. Com a Dra Sabrina eu consigo relaxar pq é de um profissionalismo ímpar, realmente impressionado... Recomendo a todos.</blockquote>
-        <p class="rev__who"><span class="rev__av" aria-hidden="true">M</span><span><strong>Maxie Maya</strong><small>Avaliação no Google</small></span></p>
+        <p class="rev__who"><img class="rev__av" src="img/rev/maxie.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Maxie Maya</strong><small>Avaliação no Google</small></span></p>
       </li>
       <li class="rev">
         <p class="stars" aria-label="5 estrelas">★★★★★</p>
         <blockquote class="rev__q">A Dra Sabrina é uma excelente profissional! Estou muito satisfeita com o meu resultado. Super simpática e atenciosa.</blockquote>
-        <p class="rev__who"><span class="rev__av" aria-hidden="true">L</span><span><strong>Livia Vialle</strong><small>Avaliação no Google</small></span></p>
+        <p class="rev__who"><img class="rev__av" src="img/rev/livia.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Livia Vialle</strong><small>Avaliação no Google</small></span></p>
+      </li>
+      <li class="rev">
+        <p class="stars" aria-label="5 estrelas">★★★★★</p>
+        <blockquote class="rev__q">Adorei o atendimento com a Dr Sabrina, uma profissional ímpar, sempre à escuta e bons conselhos às nossas reais necessidades. Recomendo esta profissional.</blockquote>
+        <p class="rev__who"><img class="rev__av" src="img/rev/ribeiro.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Ribeiro Rabelo Everson</strong><small>Avaliação no Google</small></span></p>
       </li>
     </ul>
     <div class="revs__nav" aria-hidden="true">
@@ -406,23 +439,44 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__top">
+    <div class="foot__grid">
       <div class="foot__brand">
         <a class="brand" href="#inicio" aria-label="Clinic Visage, voltar ao início">
           <img class="brand__mark" src="img/logo-mark.png" alt="" width="240" height="217" loading="lazy">
           <img class="brand__text" src="img/logo-text-white.png" alt="Clinic Visage, HOF e Odontologia" width="371" height="210" loading="lazy">
         </a>
         <p class="foot__tag">Full Face, harmonização, cirurgias da face e odontologia na Barra da Tijuca.</p>
+        <div class="foot__social">
+          <a class="soc soc--ic" href="https://www.instagram.com/dra.sabrinaalves_/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a class="soc soc--ic" href="https://www.facebook.com/search/top?q=Clinic%20Visage%20Dra.%20Sabrina%20Alves" target="_blank" rel="noopener" aria-label="Facebook" data-fb><svg><use href="#i-fb"/></svg></a>
+          <a class="soc soc--ic" href="https://wa.me/5521995703382" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        </div>
       </div>
-      <div class="foot__social">
-        <a class="soc" href="https://www.instagram.com/dra.sabrinaalves_/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Instagram</a>
-        <a class="soc" href="https://www.facebook.com/search/top?q=Clinic%20Visage%20Dra.%20Sabrina%20Alves" target="_blank" rel="noopener" data-fb><svg><use href="#i-fb"/></svg>Facebook</a>
-        <a class="soc" href="https://wa.me/5521995703382" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <nav class="foot__col" aria-label="Rodapé">
+        <p class="foot__h">Navegue</p>
+        <a href="#fullface">Simulação Full Face</a>
+        <a href="#experiencia">A experiência</a>
+        <a href="#dra">Dra. Sabrina</a>
+        <a href="#cuidados">Procedimentos</a>
+        <a href="#perguntas">Dúvidas</a>
+      </nav>
+      <div class="foot__col">
+        <p class="foot__h">Contato</p>
+        <a href="https://wa.me/5521995703382" target="_blank" rel="noopener">WhatsApp (21) 99570-3382</a>
+        <a href="tel:+5521995703382">Telefone (21) 99570-3382</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+das+Am%C3%A9ricas,+8585,+Barra+da+Tijuca,+Rio+de+Janeiro" target="_blank" rel="noopener">Av. das Américas, 8585<br>Barra da Tijuca, Rio de Janeiro</a>
+      </div>
+      <div class="foot__col">
+        <p class="foot__h">Horários</p>
+        <span>Segunda a sexta, 9h às 18h</span>
+        <span>Sábado, 9h às 14h</span>
+        <span>Domingo, fechado</span>
+        <a class="btn btn--gold foot__cta" href="#fullface">Agendar avaliação</a>
       </div>
     </div>
     <div class="foot__bottom">
-      <p>Responsável técnica: Dra. Sabrina Alves, CRO-RJ 60923.<!-- PENDENTE: CNPJ --> Este site é informativo e não substitui consulta. Resultados variam de pessoa para pessoa.</p>
-      <p><a href="https://aja.bio/dra.sabrinaalves" target="_blank" rel="noopener">Todos os links da Dra. Sabrina</a></p>
+      <p>© <span data-year>2026</span> Clinic Visage, Dra. Sabrina Alves. Todos os direitos reservados.</p>
+      <p>Responsável técnica: Dra. Sabrina Alves, CRO-RJ 60923.<!-- PENDENTE: CNPJ --> Este site é informativo e não substitui consulta.</p>
     </div>
   </div>
 </footer>

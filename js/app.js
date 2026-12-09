@@ -147,6 +147,8 @@
     reelVids.forEach(function (v) { rio.observe(v); });
   }
 
+  var yr = d.querySelector('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
+
   /* ---------- carrossel de avaliações ---------- */
   var revList = d.querySelector('[data-revs]');
   if (revList) (function () {
@@ -254,10 +256,10 @@
     var t0 = performance.now(), done = false;
     function end() {
       if (done) return; done = true;
-      setTimeout(function () { loader.classList.add('is-done'); setTimeout(cb, 200); setTimeout(function () { loader.style.display = 'none'; }, 800); }, Math.max(0, 1050 - (performance.now() - t0)));
+      setTimeout(function () { loader.classList.add('is-done'); setTimeout(cb, 380); setTimeout(function () { loader.style.display = 'none'; }, 1200); }, Math.max(0, 1850 - (performance.now() - t0)));
     }
     if (d.readyState === 'complete') end(); else W.addEventListener('load', end, { once: true });
-    setTimeout(end, 1600);
+    setTimeout(end, 2300);
   }
 
   if (!hasGsap || RM) { afterLoader(function () {}); return; }
