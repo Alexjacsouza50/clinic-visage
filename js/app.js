@@ -148,9 +148,15 @@
   }
 
   /* ---------- simulação Full Face ---------- */
+  /* regiões desenhadas sobre a foto (viewBox 400x500, mesmo formato 4:5 da imagem) */
   var ZONES = [
-    ['testa', 50, 12.2, 'Testa'], ['olhar', 37.5, 31.8, 'Olhar'], ['malar', 28, 38.4, 'Maçãs do rosto'],
-    ['nariz', 55, 40.4, 'Nariz'], ['labios', 50.6, 52.8, 'Lábios e sorriso'], ['contorno', 32.8, 64, 'Contorno e papada'], ['queixo', 49.5, 68, 'Queixo']
+    ['testa', 'Testa', 'da testa', '<path d="M120 98 Q122 54 200 34 Q276 42 288 102 Q250 90 204 90 Q156 90 120 98Z"/>'],
+    ['olhar', 'Olhar', 'do olhar', '<ellipse cx="150" cy="141" rx="35" ry="17" transform="rotate(6 150 141)"/><ellipse cx="264" cy="149" rx="28" ry="15" transform="rotate(8 264 149)"/>'],
+    ['malar', 'Maçãs do rosto', 'das maçãs do rosto', '<ellipse cx="110" cy="198" rx="27" ry="33"/><ellipse cx="282" cy="190" rx="17" ry="27"/>'],
+    ['nariz', 'Nariz', 'do nariz', '<path d="M201 142 Q195 176 186 199 Q199 219 214 214 Q231 218 240 203 Q227 176 219 142Z"/>'],
+    ['labios', 'Lábios e sorriso', 'dos lábios', '<path d="M145 250 Q174 230 201 238 Q229 231 257 247 Q241 284 201 286 Q160 284 145 250Z"/>'],
+    ['contorno', 'Contorno e papada', 'do contorno do rosto', '<path class="is-line" d="M84 232 Q90 290 132 323 Q160 344 186 349"/><path class="is-line" d="M300 232 Q298 268 286 292"/>'],
+    ['queixo', 'Queixo', 'do queixo', '<ellipse cx="206" cy="321" rx="36" ry="22"/>']
   ];
   var sim = d.querySelector('[data-sim]');
   if (sim) (function () {
@@ -159,18 +165,22 @@
     var bars = sim.querySelectorAll('.sim__bars i'), count = sim.querySelector('[data-sim-count]');
     var steps = sim.querySelectorAll('[data-step]');
     var sel = {}, step = 1;
-    var pts = ZONES.map(function (z) {
-      var b = d.createElement('button');
-      b.type = 'button'; b.className = 'pt'; b.style.left = z[1] + '%'; b.style.top = z[2] + '%';
-      b.setAttribute('aria-label', z[3]); b.setAttribute('aria-pressed', 'false');
-      b.appendChild(d.createElement('span'));
-      b.addEventListener('click', function () { toggle(z[0]); });
-      face.appendChild(b); return b;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var map = d.createElementNS(svgNS, 'svg');
+    map.setAttribute('viewBox', '0 0 400 500'); map.setAttribute('class', 'zmap'); map.setAttribute('aria-hidden', 'true');
+    var pts = ZONES.map(function (z, i) {
+      var g = d.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'zg'); g.style.setProperty('--i', i);
+      g.innerHTML = z[3];
+      g.querySelectorAll('.is-line').forEach(function (l) { var h = l.cloneNode(); h.setAttribute('class', 'hit'); g.appendChild(h); });
+      g.addEventListener('click', function () { toggle(z[0]); });
+      map.appendChild(g); return g;
     });
+    face.appendChild(map);
     var rows = ZONES.map(function (z, i) {
       var r = d.createElement('button');
       r.type = 'button'; r.className = 'zone'; r.setAttribute('aria-pressed', 'false');
-      r.textContent = z[3];
+      r.textContent = z[1];
       r.addEventListener('click', function () { toggle(z[0]); });
       ['mouseenter', 'focus'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.add('is-hint'); }); });
       ['mouseleave', 'blur'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.remove('is-hint'); }); });
@@ -181,7 +191,7 @@
     function paint() {
       ZONES.forEach(function (z, i) {
         var v = String(!!sel[z[0]]);
-        pts[i].setAttribute('aria-pressed', v); rows[i].setAttribute('aria-pressed', v);
+        pts[i].classList.toggle('is-on', v === 'true'); rows[i].setAttribute('aria-pressed', v);
       });
       var on = picked();
       empty.textContent = !on.length ? 'Nenhuma área marcada ainda.' : on.length === ZONES.length ? 'O rosto todo marcado.' : on.length === 1 ? '1 área marcada.' : on.length + ' áreas marcadas.';
@@ -197,12 +207,13 @@
     function lst(arr) { return arr.length === 1 ? arr[0] : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1]; }
     function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
     function finish() {
-      var on = picked(), names = on.map(function (z) { return z[3].toLowerCase(); });
-      var areas = (!on.length || on.length === ZONES.length) ? 'o rosto todo' : lst(names);
+      var on = picked(), all = !on.length || on.length === ZONES.length;
+      var areas = all ? 'o rosto todo' : lst(on.map(function (z) { return z[1].toLowerCase(); }));
+      var areasMsg = all ? 'do rosto todo' : lst(on.map(function (z) { return z[2]; }));
       var keep = (sim.querySelector('input[name="keep"]:checked') || {}).value || 'um resultado natural';
       sim.querySelector('[data-sum-areas]').textContent = cap(areas);
       sim.querySelector('[data-sum-keep]').textContent = cap(keep);
-      var msg = 'Olá, Dra. Sabrina! Fiz a simulação Full Face no site. Quero cuidar de ' + areas + ', mantendo ' + keep + '. Gostaria de agendar uma avaliação.';
+      var msg = 'Olá, Dra. Sabrina! Fiz a simulação Full Face no site. Quero cuidar ' + areasMsg + ', mantendo ' + keep + '. Gostaria de agendar uma avaliação.';
       sim.querySelector('[data-send]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     }
     allBtn.addEventListener('click', function () {
@@ -276,7 +287,7 @@
       gsap.fromTo(q.querySelectorAll('.w'), { opacity: 0.15 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: q, start: 'top 80%', end: 'bottom 50%', scrub: true } });
     }
     gsap.from('.sim__card', { opacity: 0, y: 40, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.sim__card', start: 'top 85%', once: true } });
-    gsap.from('.pt', { scale: 0, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'back.out(2)', scrollTrigger: { trigger: '.sim__card', start: 'top 80%', once: true } });
+    ScrollTrigger.create({ trigger: '.sim__card', start: 'top 70%', once: true, onEnter: function () { var m = d.querySelector('.zmap'); if (m) m.classList.add('is-scan'); } });
     ST.refresh();
   });
   d.querySelectorAll('[data-parallax]').forEach(function (img) {
