@@ -122,6 +122,15 @@
     mbar.classList.add('is-hidden');
   }
 
+  /* ---------- desenhos que se traçam ao aparecer ---------- */
+  var draws = d.querySelectorAll('[data-draw]');
+  if ('IntersectionObserver' in W) {
+    var dio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); dio.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    draws.forEach(function (el) { dio.observe(el); });
+  } else draws.forEach(function (el) { el.classList.add('is-in'); });
+
   /* ---------- simulação Full Face ---------- */
   var ZONES = [
     ['testa', 50, 12.2, 'Testa'], ['olhar', 37.5, 31.8, 'Olhar'], ['malar', 28, 38.4, 'Maçãs do rosto'],
@@ -238,9 +247,14 @@
       var sp = new W.SplitText(h, { type: 'lines', linesClass: 'line', mask: 'lines' });
       gsap.from(sp.lines, { yPercent: 105, duration: 1.1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
     });
-    gsap.utils.toArray('.exp__item').forEach(function (el, i) {
-      gsap.from(el, { opacity: 0, y: 30, duration: 1, delay: (i % 4) * 0.08, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    gsap.utils.toArray('.xcard, .pcard').forEach(function (el, i) {
+      gsap.from(el, { opacity: 0, y: 40, duration: 1.1, delay: (i % 4) * 0.09, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
+    var q = d.querySelector('[data-reveal-words]');
+    if (q) {
+      q.innerHTML = q.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+      gsap.fromTo(q.querySelectorAll('.w'), { opacity: 0.15 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: q, start: 'top 80%', end: 'bottom 50%', scrub: true } });
+    }
     gsap.from('.sim__card', { opacity: 0, y: 40, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.sim__card', start: 'top 85%', once: true } });
     gsap.from('.pt', { scale: 0, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'back.out(2)', scrollTrigger: { trigger: '.sim__card', start: 'top 80%', once: true } });
     ST.refresh();
