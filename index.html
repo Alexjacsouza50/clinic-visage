@@ -121,18 +121,27 @@
         </div>
       </div>
       <div class="sim__panel">
-        <div class="sim__bars" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
-        <p class="sim__count" data-sim-count>Passo 1 de 3</p>
+        <div class="sim__bars" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+        <p class="sim__count" data-sim-count>Passo 1 de 4</p>
         <div class="sim__live" aria-live="polite">
           <div class="sim__step" data-step="1">
             <h3 tabindex="-1">Onde você quer cuidar?</h3>
-            <p class="sim__hint"><span class="only-desk">Toque no rosto ao lado ou escolha na lista.</span><span class="only-mob">Toque no rosto acima ou escolha na lista.</span> Pode marcar mais de uma.</p>
+            <p class="sim__hint"><span class="only-desk">Toque no rosto ao lado ou escolha na lista.</span><span class="only-mob">Toque no rosto ou escolha abaixo.</span> Pode marcar mais de uma.</p>
             <div class="sim__zones" data-zones role="group" aria-label="Áreas do rosto"></div>
-            <p class="sim__empty" data-empty>Nenhuma área marcada ainda.</p>
-            <button type="button" class="sim__all" data-all>Quero o rosto todo</button>
+            <div class="ins" data-insight hidden></div>
+            <div class="sim__meta"><p class="sim__empty" data-empty>Nenhuma área marcada ainda.</p><button type="button" class="sim__all" data-all>Quero o rosto todo</button></div>
             <div class="sim__nav"><button type="button" class="btn btn--gold btn--block" data-next>Continuar</button></div>
           </div>
           <div class="sim__step" data-step="2" hidden>
+            <h3 tabindex="-1">O que mais te incomoda?</h3>
+            <p class="sim__hint">Opcional. Toque no que fizer sentido para você.</p>
+            <div class="sim__issues" data-issues></div>
+            <div class="sim__nav sim__nav--row">
+              <button type="button" class="btn btn--ghost-light" data-back>Voltar</button>
+              <button type="button" class="btn btn--gold btn--grow" data-next data-next-label>Pular esta etapa</button>
+            </div>
+          </div>
+          <div class="sim__step" data-step="3" hidden>
             <h3 tabindex="-1">O que você quer manter?</h3>
             <p class="sim__hint">Escolha o que mais importa para você.</p>
             <div class="sim__options" role="radiogroup" aria-label="O que manter">
@@ -145,17 +154,27 @@
               <button type="button" class="btn btn--gold btn--grow" data-next>Continuar</button>
             </div>
           </div>
-          <div class="sim__step" data-step="3" hidden>
+          <div class="sim__step" data-step="4" hidden>
             <h3 tabindex="-1">Sua simulação está pronta.</h3>
             <dl class="sim__summary">
               <div><dt>Áreas</dt><dd data-sum-areas></dd></div>
+              <div data-sum-issues-row hidden><dt>O que incomoda</dt><dd data-sum-issues></dd></div>
               <div><dt>Quer manter</dt><dd data-sum-keep></dd></div>
             </dl>
-            <p class="sim__hint">Na consulta, a Dra. Sabrina avalia o rosto inteiro. A simulação só ajuda a começar a conversa.</p>
+            <label class="field"><span>Seu nome <small>(opcional)</small></span><input type="text" name="nome" autocomplete="given-name" maxlength="40" placeholder="Como você gosta de ser chamada" data-name></label>
+            <div class="sim__pref"><p class="field__l">Melhor horário</p><div class="sim__chips" role="group" aria-label="Melhor horário" data-pref>
+              <button type="button" class="zone zone--sm" aria-pressed="false" data-v="pela manhã">Manhã</button>
+              <button type="button" class="zone zone--sm" aria-pressed="false" data-v="à tarde">Tarde</button>
+              <button type="button" class="zone zone--sm" aria-pressed="false" data-v="no sábado">Sábado</button>
+            </div></div>
             <div class="sim__nav">
               <a class="btn btn--gold btn--block" href="#" target="_blank" rel="noopener" data-send><svg class="btn__ic"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
-              <button type="button" class="sim__restart" data-restart>Refazer a simulação</button>
             </div>
+            <div class="sim__nav sim__nav--save">
+              <button type="button" class="btn btn--ghost-light" data-save>Salvar imagem</button>
+              <button type="button" class="sim__restart" data-restart>Refazer</button>
+            </div>
+            <p class="sim__fine">Na consulta, a Dra. Sabrina avalia o rosto inteiro. A simulação só ajuda a começar a conversa.</p>
           </div>
         </div>
       </div>

@@ -164,86 +164,296 @@
   })();
 
   /* ---------- simulação Full Face ---------- */
-  /* regiões desenhadas sobre a foto (viewBox 400x500, mesmo formato 4:5 da imagem) */
+  /* regiões sobre a foto (viewBox 400x500, mesmo formato 4:5 da imagem).
+     a: ponto de ligação das linhas; l: posição da etiqueta */
   var ZONES = [
-    ['testa', 'Testa', 'da testa', '<path d="M120 98 Q122 54 200 34 Q276 42 288 102 Q250 90 204 90 Q156 90 120 98Z"/>'],
-    ['olhar', 'Olhar', 'do olhar', '<ellipse cx="150" cy="141" rx="35" ry="17" transform="rotate(6 150 141)"/><ellipse cx="264" cy="149" rx="28" ry="15" transform="rotate(8 264 149)"/>'],
-    ['malar', 'Maçãs do rosto', 'das maçãs do rosto', '<ellipse cx="110" cy="198" rx="27" ry="33"/><ellipse cx="282" cy="190" rx="17" ry="27"/>'],
-    ['nariz', 'Nariz', 'do nariz', '<path d="M201 142 Q195 176 186 199 Q199 219 214 214 Q231 218 240 203 Q227 176 219 142Z"/>'],
-    ['labios', 'Lábios e sorriso', 'dos lábios', '<path d="M145 250 Q174 230 201 238 Q229 231 257 247 Q241 284 201 286 Q160 284 145 250Z"/>'],
-    ['contorno', 'Contorno e papada', 'do contorno do rosto', '<path class="is-line" d="M84 232 Q90 290 132 323 Q160 344 186 349"/><path class="is-line" d="M300 232 Q298 268 286 292"/>'],
-    ['queixo', 'Queixo', 'do queixo', '<ellipse cx="206" cy="321" rx="36" ry="22"/>']
+    { k: 'testa', sn: 'testa', n: 'Testa', m: 'da testa', a: [200, 66], l: [200, 46],
+      s: '<path d="M120 98 Q122 54 200 34 Q276 42 288 102 Q250 90 204 90 Q156 90 120 98Z"/>',
+      e: 'as linhas de expressão da testa e a posição das sobrancelhas',
+      i: ['Linhas na testa', 'Sobrancelhas caídas', 'Marcas ao franzir'],
+      c: ['olhar'], f: 'A testa sustenta o olhar. Por isso, as duas são avaliadas juntas.' },
+    { k: 'olhar', sn: 'olhar', n: 'Olhar', m: 'do olhar', a: [150, 141], l: [92, 112],
+      s: '<ellipse cx="150" cy="141" rx="35" ry="17" transform="rotate(6 150 141)"/><ellipse cx="264" cy="149" rx="28" ry="15" transform="rotate(8 264 149)"/>',
+      e: 'olheiras, pálpebras e as linhas ao redor dos olhos',
+      i: ['Olheiras', 'Pálpebras pesadas', 'Pés de galinha'],
+      c: ['testa', 'malar'], f: 'O olhar conversa com a testa e com as maçãs do rosto.' },
+    { k: 'malar', sn: 'maçãs do rosto', n: 'Maçãs do rosto', m: 'das maçãs do rosto', a: [110, 198], l: [66, 236],
+      s: '<ellipse cx="110" cy="198" rx="27" ry="33"/><ellipse cx="282" cy="190" rx="17" ry="27"/>',
+      e: 'volume, sustentação e luz no meio do rosto',
+      i: ['Perda de volume', 'Ar de cansaço', 'Flacidez'],
+      c: ['olhar', 'contorno'], f: 'As maçãs do rosto sustentam o olhar e o contorno. Quando elas mudam, o rosto todo muda.' },
+    { k: 'nariz', sn: 'nariz', n: 'Nariz', m: 'do nariz', a: [212, 188], l: [266, 172],
+      s: '<path d="M201 142 Q195 176 186 199 Q199 219 214 214 Q231 218 240 203 Q227 176 219 142Z"/>',
+      e: 'formato, perfil e proporção com o resto do rosto',
+      i: ['Formato', 'Perfil', 'Ponta do nariz'],
+      c: ['labios', 'queixo'], f: 'Nariz, lábios e queixo formam o perfil. Um define como o outro aparece.' },
+    { k: 'labios', sn: 'lábios', n: 'Lábios e sorriso', m: 'dos lábios', a: [201, 260], l: [302, 258],
+      s: '<path d="M145 250 Q174 230 201 238 Q229 231 257 247 Q241 284 201 286 Q160 284 145 250Z"/>',
+      e: 'volume, contorno e a estética do sorriso',
+      i: ['Volume', 'Contorno dos lábios', 'Estética do sorriso'],
+      c: ['nariz', 'queixo'], f: 'Os lábios ficam entre o nariz e o queixo. O equilíbrio entre os três deixa o sorriso harmônico.' },
+    { k: 'contorno', sn: 'contorno', n: 'Contorno e papada', m: 'do contorno do rosto', a: [118, 312], l: [70, 300],
+      s: '<path class="is-line" d="M84 232 Q90 290 132 323 Q160 344 186 349"/><path class="is-line" d="M300 232 Q298 268 286 292"/>',
+      e: 'a definição da mandíbula e a papada',
+      i: ['Papada', 'Contorno pouco definido', 'Flacidez'],
+      c: ['queixo', 'malar'], f: 'Contorno, queixo e maçãs do rosto desenham o formato do rosto.' },
+    { k: 'queixo', sn: 'queixo', n: 'Queixo', m: 'do queixo', a: [206, 321], l: [206, 356],
+      s: '<ellipse cx="206" cy="321" rx="36" ry="22"/>',
+      e: 'a projeção e a proporção do queixo no perfil',
+      i: ['Queixo pouco projetado', 'Proporção do perfil', 'Marcas no queixo'],
+      c: ['contorno', 'labios'], f: 'O queixo equilibra o perfil junto com os lábios e o contorno.' }
   ];
+  var GENERAL = ['Sinais de cansaço', 'Linhas de expressão', 'Flacidez', 'Perda de volume', 'Harmonia entre as partes do rosto'];
+  var STEPS = 4;
   var sim = d.querySelector('[data-sim]');
   if (sim) (function () {
     var face = sim.querySelector('[data-face]');
     var zoneBox = sim.querySelector('[data-zones]'), empty = sim.querySelector('[data-empty]'), allBtn = sim.querySelector('[data-all]');
+    var insight = sim.querySelector('[data-insight]'), issuesBox = sim.querySelector('[data-issues]');
     var bars = sim.querySelectorAll('.sim__bars i'), count = sim.querySelector('[data-sim-count]');
-    var steps = sim.querySelectorAll('[data-step]');
-    var sel = {}, step = 1;
+    var steps = sim.querySelectorAll('[data-step]'), live = sim.querySelector('.sim__live');
+    var nameIn = sim.querySelector('[data-name]'), prefBox = sim.querySelector('[data-pref]');
+    var sel = {}, issues = {}, pref = '', step = 1, last = null, shot = null;
+    var byKey = {}; ZONES.forEach(function (z) { byKey[z.k] = z; });
     var svgNS = 'http://www.w3.org/2000/svg';
+
+    /* desenho das regiões, linhas e etiquetas */
     var map = d.createElementNS(svgNS, 'svg');
     map.setAttribute('viewBox', '0 0 400 500'); map.setAttribute('class', 'zmap'); map.setAttribute('aria-hidden', 'true');
-    var pts = ZONES.map(function (z, i) {
+    var links = d.createElementNS(svgNS, 'g'); links.setAttribute('class', 'zlinks');
+    var groups = ZONES.map(function (z, i) {
       var g = d.createElementNS(svgNS, 'g');
       g.setAttribute('class', 'zg'); g.style.setProperty('--i', i);
-      g.innerHTML = z[3];
+      g.innerHTML = z.s;
       g.querySelectorAll('.is-line').forEach(function (l) { var h = l.cloneNode(); h.setAttribute('class', 'hit'); g.appendChild(h); });
-      g.addEventListener('click', function () { toggle(z[0]); });
+      g.addEventListener('click', function () { toggle(z.k); });
       map.appendChild(g); return g;
     });
+    map.appendChild(links);
     face.appendChild(map);
+    var labs = d.createElement('div'); labs.className = 'zlabs'; labs.setAttribute('aria-hidden', 'true');
+    var labels = ZONES.map(function (z) {
+      var t = d.createElement('span'); t.className = 'zlab'; t.textContent = z.n;
+      t.style.left = (z.l[0] / 4) + '%'; t.style.top = (z.l[1] / 5) + '%';
+      labs.appendChild(t); return t;
+    });
+    face.appendChild(labs);
+
     var rows = ZONES.map(function (z, i) {
       var r = d.createElement('button');
       r.type = 'button'; r.className = 'zone'; r.setAttribute('aria-pressed', 'false');
-      r.textContent = z[1];
-      r.addEventListener('click', function () { toggle(z[0]); });
-      ['mouseenter', 'focus'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.add('is-hint'); }); });
-      ['mouseleave', 'blur'].forEach(function (e) { r.addEventListener(e, function () { pts[i].classList.remove('is-hint'); }); });
+      r.textContent = z.n;
+      r.addEventListener('click', function () { toggle(z.k); });
+      ['mouseenter', 'focus'].forEach(function (e) { r.addEventListener(e, function () { groups[i].classList.add('is-hint'); }); });
+      ['mouseleave', 'blur'].forEach(function (e) { r.addEventListener(e, function () { groups[i].classList.remove('is-hint'); }); });
       zoneBox.appendChild(r); return r;
     });
-    function toggle(k) { sel[k] = !sel[k]; if (step !== 1) show(1); paint(); }
-    function picked() { return ZONES.filter(function (z) { return sel[z[0]]; }); }
-    function paint() {
-      ZONES.forEach(function (z, i) {
-        var v = String(!!sel[z[0]]);
-        pts[i].classList.toggle('is-on', v === 'true'); rows[i].setAttribute('aria-pressed', v);
-      });
+
+    function picked() { return ZONES.filter(function (z) { return sel[z.k]; }); }
+    function toggle(k) {
+      sel[k] = !sel[k];
+      if (sel[k]) last = k; else if (last === k) { var p = picked(); last = p.length ? p[p.length - 1].k : null; }
+      if (step !== 1) show(1);
+      paint(); shot = null;
+    }
+    function drawLinks() {
+      while (links.firstChild) links.removeChild(links.firstChild);
+      groups.forEach(function (g) { g.classList.remove('is-link'); });
       var on = picked();
+      if (!last || on.length === ZONES.length) return;
+      var z = byKey[last];
+      z.c.forEach(function (ck) {
+        var t = byKey[ck], ln = d.createElementNS(svgNS, 'line');
+        ln.setAttribute('x1', z.a[0]); ln.setAttribute('y1', z.a[1]); ln.setAttribute('x2', t.a[0]); ln.setAttribute('y2', t.a[1]);
+        ln.setAttribute('class', 'zlink'); links.appendChild(ln);
+        var dot = d.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', t.a[0]); dot.setAttribute('cy', t.a[1]); dot.setAttribute('r', 3.2); dot.setAttribute('class', 'zdot');
+        links.appendChild(dot);
+        groups[ZONES.indexOf(t)].classList.add('is-link');
+      });
+      var d0 = d.createElementNS(svgNS, 'circle');
+      d0.setAttribute('cx', z.a[0]); d0.setAttribute('cy', z.a[1]); d0.setAttribute('r', 4); d0.setAttribute('class', 'zdot zdot--main');
+      links.appendChild(d0);
+    }
+    function paint() {
+      var on = picked();
+      ZONES.forEach(function (z, i) {
+        var v = !!sel[z.k];
+        groups[i].classList.toggle('is-on', v); rows[i].setAttribute('aria-pressed', String(v)); labels[i].classList.toggle('is-on', v);
+      });
+      face.classList.toggle('many', on.length > 3);
+      drawLinks();
+      if (last && on.length < ZONES.length) {
+        var z = byKey[last];
+        insight.innerHTML = '<p class="ins__t"></p><p class="ins__e"></p><p class="ins__f"></p>';
+        insight.children[0].textContent = z.n;
+        insight.children[1].textContent = 'A Dra. Sabrina avalia ' + z.e + '.';
+        insight.children[2].textContent = z.f;
+        insight.hidden = false;
+      } else if (on.length === ZONES.length) {
+        insight.innerHTML = '<p class="ins__t">Full Face</p><p class="ins__f">É assim que a Dra. Sabrina trabalha: o rosto inteiro, cada parte em equilíbrio com as outras.</p>';
+        insight.hidden = false;
+      } else insight.hidden = true;
       empty.textContent = !on.length ? 'Nenhuma área marcada ainda.' : on.length === ZONES.length ? 'O rosto todo marcado.' : on.length === 1 ? '1 área marcada.' : on.length + ' áreas marcadas.';
       empty.classList.toggle('is-on', on.length > 0);
       allBtn.textContent = on.length === ZONES.length ? 'Desmarcar tudo' : 'Quero o rosto todo';
     }
-    function show(n) {
-      step = n;
-      steps.forEach(function (s) { s.hidden = Number(s.dataset.step) !== n; });
-      bars.forEach(function (b, i) { b.classList.toggle('is-on', i < n); });
-      count.textContent = 'Passo ' + n + ' de 3';
+
+    /* passo 2: incômodos, por região ou gerais */
+    function chip(label, cls) {
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'zone zone--sm' + (cls || '');
+      b.textContent = label; b.setAttribute('aria-pressed', String(!!issues[label]));
+      b.addEventListener('click', function () {
+        issues[label] = !issues[label]; b.setAttribute('aria-pressed', String(!!issues[label])); nextLabel(); shot = null;
+      });
+      return b;
     }
+    function buildIssues() {
+      issuesBox.innerHTML = '';
+      var on = picked(), valid = {};
+      if (!on.length || on.length > 3) {
+        var w = d.createElement('div'); w.className = 'sim__chips';
+        GENERAL.forEach(function (t) { w.appendChild(chip(t)); valid[t] = 1; });
+        issuesBox.appendChild(w);
+      } else on.forEach(function (z) {
+        var grp = d.createElement('div'); grp.className = 'iss';
+        var h = d.createElement('p'); h.className = 'iss__h'; h.textContent = z.n; grp.appendChild(h);
+        var w = d.createElement('div'); w.className = 'sim__chips';
+        z.i.forEach(function (t) { w.appendChild(chip(t)); valid[t] = 1; });
+        grp.appendChild(w); issuesBox.appendChild(grp);
+      });
+      Object.keys(issues).forEach(function (k) { if (!valid[k]) delete issues[k]; });
+      nextLabel();
+    }
+    function chosenIssues() { return Object.keys(issues).filter(function (k) { return issues[k]; }); }
+    function nextLabel() {
+      var b = sim.querySelector('[data-next-label]');
+      if (b) b.textContent = chosenIssues().length ? 'Continuar' : 'Pular esta etapa';
+    }
+
+    /* troca de passo com transição suave */
+    var RMs = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(n, dir) {
+      var h0 = live.offsetHeight;
+      step = n;
+      steps.forEach(function (s) {
+        var on = Number(s.dataset.step) === n;
+        s.hidden = !on;
+        s.classList.remove('from-r', 'from-l');
+        if (on && dir) { void s.offsetWidth; s.classList.add(dir > 0 ? 'from-r' : 'from-l'); }
+      });
+      bars.forEach(function (b, i) { b.classList.toggle('is-on', i < n); });
+      count.textContent = 'Passo ' + n + ' de ' + STEPS;
+      if (dir && !RMs && live.animate) {
+        var h1 = live.offsetHeight;
+        if (Math.abs(h1 - h0) > 4) live.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+      if (dir && W.innerWidth <= 900) {
+        var top = sim.querySelector('.sim__panel').getBoundingClientRect().top;
+        if (top < 0 || top > W.innerHeight * 0.6) W.scrollTo({ top: top + W.scrollY - 76, behavior: RMs ? 'auto' : 'smooth' });
+      }
+    }
+
     function lst(arr) { return arr.length === 1 ? arr[0] : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1]; }
     function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-    function finish() {
+    function data() {
       var on = picked(), all = !on.length || on.length === ZONES.length;
-      var areas = all ? 'o rosto todo' : lst(on.map(function (z) { return z[1].toLowerCase(); }));
-      var areasMsg = all ? 'do rosto todo' : lst(on.map(function (z) { return z[2]; }));
-      var keep = (sim.querySelector('input[name="keep"]:checked') || {}).value || 'um resultado natural';
-      sim.querySelector('[data-sum-areas]').textContent = cap(areas);
-      sim.querySelector('[data-sum-keep]').textContent = cap(keep);
-      var msg = 'Olá, Dra. Sabrina! Fiz a simulação Full Face no site. Quero cuidar ' + areasMsg + ', mantendo ' + keep + '. Gostaria de agendar uma avaliação.';
+      return {
+        all: all, on: on,
+        areas: all ? 'o rosto todo' : lst(on.map(function (z) { return z.sn; })),
+        areasMsg: all ? 'do rosto todo' : lst(on.map(function (z) { return z.m; })),
+        issues: chosenIssues(),
+        keep: (sim.querySelector('input[name="keep"]:checked') || {}).value || 'um resultado natural',
+        name: (nameIn.value || '').trim().replace(/\s+/g, ' ')
+      };
+    }
+    function finish() {
+      var x = data();
+      sim.querySelector('[data-sum-areas]').textContent = cap(x.areas);
+      sim.querySelector('[data-sum-keep]').textContent = cap(x.keep);
+      var row = sim.querySelector('[data-sum-issues-row]');
+      row.hidden = !x.issues.length;
+      sim.querySelector('[data-sum-issues]').textContent = x.issues.length ? cap(lst(x.issues.map(function (t) { return t.toLowerCase(); }))) : '';
+      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site. Quero cuidar ' + x.areasMsg + ', mantendo ' + x.keep + '.' +
+        (x.issues.length ? ' O que mais me incomoda: ' + lst(x.issues.map(function (t) { return t.toLowerCase(); })) + '.' : '') +
+        (pref ? ' Prefiro um horário ' + pref + '.' : '') + ' Gostaria de agendar uma avaliação.';
       sim.querySelector('[data-send]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     }
+    nameIn.addEventListener('input', finish);
+    prefBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var v = b.dataset.v; pref = pref === v ? '' : v;
+      prefBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.v === pref)); });
+      finish();
+    });
+
+    /* imagem de resumo: gerada no próprio navegador, nada sai do aparelho */
+    function loadImg(src) { return new Promise(function (ok, bad) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = bad; im.src = src; }); }
+    function wrap(ctx, text, x, y, maxW, lh) {
+      var words = text.split(' '), line = '', lines = [];
+      words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+      if (line) lines.push(line);
+      lines.slice(0, 3).forEach(function (l, i) { ctx.fillText(l, x, y + i * lh); });
+    }
+    function makeShot() {
+      var x = data(), Wc = 1080, Hc = 1350;
+      var shapes = (x.all ? ZONES : x.on).map(function (z) { return z.s.replace(/class="is-line"/g, 'fill="none"'); }).join('');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="' + Wc + '" height="' + Hc + '"><g fill="rgba(231,204,142,0.2)" stroke="#E7CC8E" stroke-width="1.6">' + shapes + '</g></svg>';
+      var fontsReady = d.fonts && d.fonts.load ? Promise.all([d.fonts.load('60px "Gilda Display"'), d.fonts.load('30px "Hanken Grotesk"')]).catch(function () {}) : Promise.resolve();
+      return Promise.all([loadImg('img/rosto-1100.webp'), loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)), loadImg('img/logo-mark.svg'), fontsReady]).then(function (r) {
+        var c = d.createElement('canvas'); c.width = Wc; c.height = Hc;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(r[0], 0, 0, Wc, Hc);
+        ctx.drawImage(r[1], 0, 0, Wc, Hc);
+        var g = ctx.createLinearGradient(0, 760, 0, Hc);
+        g.addColorStop(0, 'rgba(43,36,32,0)'); g.addColorStop(0.45, 'rgba(43,36,32,.82)'); g.addColorStop(1, 'rgba(43,36,32,.96)');
+        ctx.fillStyle = g; ctx.fillRect(0, 760, Wc, Hc - 760);
+        ctx.drawImage(r[2], 64, 64, 104, 96);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '64px "Gilda Display", Georgia, serif';
+        ctx.fillText('Minha simulação Full Face', 72, 1104);
+        ctx.fillStyle = '#E7CC8E'; ctx.font = '500 34px "Hanken Grotesk", sans-serif';
+        wrap(ctx, cap(x.areas) + ', mantendo ' + x.keep + '.', 72, 1166, Wc - 144, 46);
+        ctx.fillStyle = 'rgba(220,202,188,.85)'; ctx.font = '26px "Hanken Grotesk", sans-serif';
+        ctx.fillText('Clinic Visage, Dra. Sabrina Alves. Barra da Tijuca, Rio de Janeiro', 72, 1290);
+        return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.9); });
+      });
+    }
+    function prepShot() { shot = makeShot().catch(function () { return null; }); }
+    sim.querySelector('[data-save]').addEventListener('click', function () {
+      var btn = this; if (!shot) prepShot();
+      shot.then(function (blob) {
+        if (!blob) return;
+        var file = W.File ? new File([blob], 'simulacao-full-face.jpg', { type: 'image/jpeg' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Minha simulação Full Face' }).catch(function () {});
+        } else {
+          var a = d.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'simulacao-full-face.jpg';
+          d.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        }
+        btn.textContent = 'Imagem pronta';
+        setTimeout(function () { btn.textContent = 'Salvar imagem'; }, 2200);
+      });
+    });
+
     allBtn.addEventListener('click', function () {
       var all = picked().length === ZONES.length; sel = {};
-      if (!all) ZONES.forEach(function (z) { sel[z[0]] = true; });
-      paint();
+      if (!all) ZONES.forEach(function (z) { sel[z.k] = true; });
+      last = null; paint(); shot = null;
     });
     sim.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      var target = null;
-      if (b.hasAttribute('data-next')) { target = Math.min(3, step + 1); if (target === 3) finish(); }
-      else if (b.hasAttribute('data-back')) target = Math.max(1, step - 1);
-      else if (b.hasAttribute('data-restart')) { sel = {}; paint(); target = 1; }
-      if (target) { show(target); var h = sim.querySelector('[data-step="' + target + '"] h3'); if (h) h.focus({ preventScroll: true }); }
+      var target = null, dir = 0;
+      if (b.hasAttribute('data-next')) {
+        target = Math.min(STEPS, step + 1); dir = 1;
+        if (target === 2) buildIssues();
+        if (target === STEPS) { finish(); prepShot(); }
+      } else if (b.hasAttribute('data-back')) { target = Math.max(1, step - 1); dir = -1; }
+      else if (b.hasAttribute('data-restart')) {
+        sel = {}; issues = {}; pref = ''; last = null; nameIn.value = ''; shot = null;
+        prefBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        paint(); target = 1; dir = -1;
+      }
+      if (target) { show(target, dir); var h = sim.querySelector('[data-step="' + target + '"] h3'); if (h) h.focus({ preventScroll: true }); }
     });
     paint(); show(1); finish();
   })();
