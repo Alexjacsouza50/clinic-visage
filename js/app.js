@@ -131,6 +131,22 @@
     draws.forEach(function (el) { dio.observe(el); });
   } else draws.forEach(function (el) { el.classList.add('is-in'); });
 
+  /* ---------- vídeos do Instagram: carregam e tocam só quando aparecem ---------- */
+  var reelVids = d.querySelectorAll('[data-reels] video');
+  var rmQuery = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reelVids.length && 'IntersectionObserver' in W && !rmQuery) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; }
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    reelVids.forEach(function (v) { rio.observe(v); });
+  }
+
   /* ---------- simulação Full Face ---------- */
   var ZONES = [
     ['testa', 50, 12.2, 'Testa'], ['olhar', 37.5, 31.8, 'Olhar'], ['malar', 28, 38.4, 'Maçãs do rosto'],

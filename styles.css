@@ -309,6 +309,31 @@ svg{display:block}
 .pcard__more dd{margin:2px 0 0;font-size:.88rem;color:var(--soft)}
 .cuidados .fine{color:var(--on-dark)}
 
+/* vídeos do Instagram */
+.reels{margin-top:clamp(64px,8vw,110px)}
+.reels__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.reels__title{font-size:clamp(1.7rem,2.6vw,2.3rem);line-height:1.1;color:var(--cacau)}
+.reels__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.reels__list li:nth-child(even){transform:translateY(36px)}
+.reel{position:relative;display:block;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:var(--areia);color:#fff;text-decoration:none;box-shadow:0 30px 60px -36px rgba(43,36,32,.55);transform:translateZ(0)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.reel::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(43,36,32,.78))}
+.reel__ig{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
+.reel__ig svg{width:17px;height:17px}
+.reel__cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:grid;gap:6px}
+.reel__t{font-family:var(--serif);font-size:1.15rem;line-height:1.2}
+.reel__go{font-size:.78rem;color:var(--ouro-claro);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--out)}
+.reel:hover video{transform:scale(1.05)}
+.reel:hover .reel__go,.reel:focus-visible .reel__go{opacity:1;transform:none}
+.reel:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+@media (max-width:900px){
+  .reels__list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 12px;scrollbar-width:none}
+  .reels__list::-webkit-scrollbar{display:none}
+  .reels__list li{flex:0 0 58vw;max-width:260px;scroll-snap-align:start}
+  .reels__list li:nth-child(even){transform:none}
+  .reel__go{opacity:1;transform:none}
+}
+
 /* redes no rodapé */
 .foot__social{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(58,43,35,.18);text-decoration:none;font-weight:500;color:var(--cacau);transition:background .3s,color .3s,border-color .3s}
