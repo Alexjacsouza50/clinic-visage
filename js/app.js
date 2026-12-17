@@ -167,12 +167,12 @@
   /* regiões sobre a foto (viewBox 400x500, mesmo formato 4:5 da imagem).
      a: ponto de ligação das linhas; l: posição da etiqueta */
   var ZONES = [
-    { k: 'testa', sn: 'testa', n: 'Testa', m: 'da testa', a: [200, 66], l: [200, 46],
+    { k: 'testa', sn: 'testa', n: 'Testa / linhas de expressão', m: 'da testa', a: [200, 66], l: [200, 46],
       s: '<path d="M120 98 Q122 54 200 34 Q276 42 288 102 Q250 90 204 90 Q156 90 120 98Z"/>',
       e: 'as linhas de expressão da testa e a posição das sobrancelhas',
       i: ['Linhas na testa', 'Sobrancelhas caídas', 'Marcas ao franzir'],
       c: ['olhar'], f: 'A testa sustenta o olhar. Por isso, as duas são avaliadas juntas.' },
-    { k: 'olhar', sn: 'olhar', n: 'Olhar', m: 'do olhar', a: [150, 141], l: [92, 112],
+    { k: 'olhar', sn: 'olhar', n: 'Olhar / olheiras', m: 'do olhar', a: [150, 141], l: [92, 112],
       s: '<ellipse cx="150" cy="141" rx="35" ry="17" transform="rotate(6 150 141)"/><ellipse cx="264" cy="149" rx="28" ry="15" transform="rotate(8 264 149)"/>',
       e: 'olheiras, pálpebras e as linhas ao redor dos olhos',
       i: ['Olheiras', 'Pálpebras pesadas', 'Pés de galinha'],
@@ -187,10 +187,10 @@
       e: 'formato, perfil e proporção com o resto do rosto',
       i: ['Formato', 'Perfil', 'Ponta do nariz'],
       c: ['labios', 'queixo'], f: 'Nariz, lábios e queixo formam o perfil. Um define como o outro aparece.' },
-    { k: 'labios', sn: 'lábios', n: 'Lábios e sorriso', m: 'dos lábios', a: [201, 260], l: [302, 258],
+    { k: 'labios', sn: 'lábios', n: 'Lábios e sorriso / sorriso triste', m: 'dos lábios', a: [201, 260], l: [302, 258],
       s: '<path d="M145 250 Q174 230 201 238 Q229 231 257 247 Q241 284 201 286 Q160 284 145 250Z"/>',
       e: 'volume, contorno e a estética do sorriso',
-      i: ['Volume', 'Contorno dos lábios', 'Estética do sorriso'],
+      i: ['Volume', 'Contorno dos lábios', 'Estética do sorriso', 'Sorriso triste'],
       c: ['nariz', 'queixo'], f: 'Os lábios ficam entre o nariz e o queixo. O equilíbrio entre os três deixa o sorriso harmônico.' },
     { k: 'contorno', sn: 'contorno', n: 'Contorno e papada', m: 'do contorno do rosto', a: [118, 312], l: [70, 300],
       s: '<path class="is-line" d="M84 232 Q90 290 132 323 Q160 344 186 349"/><path class="is-line" d="M300 232 Q298 268 286 292"/>',
@@ -202,12 +202,21 @@
       e: 'a projeção e a proporção do queixo no perfil',
       i: ['Queixo pouco projetado', 'Proporção do perfil', 'Marcas no queixo'],
       c: ['contorno', 'labios'], f: 'O queixo equilibra o perfil junto com os lábios e o contorno.' }
+    ,{ k: 'bigode', sn: 'bigode chinês', n: 'Bigode chinês', m: 'do bigode chinês', a: [150, 294], l: [90, 305], s: '', e: 'os sulcos nasolabiais e as proporções do terço médio do rosto', i: ['Bigode chinês', 'Sulcos marcados'], c: ['malar', 'labios'], f: 'A avaliação considera também a sustentação das maçãs do rosto e o equilíbrio do sorriso.' }
   ];
-  var GENERAL = ['Sinais de cansaço', 'Linhas de expressão', 'Flacidez', 'Perda de volume', 'Harmonia entre as partes do rosto'];
+  var GENERAL = ['Sinais de cansaço', 'Linhas de expressão', 'Flacidez', 'Perda de volume', 'Harmonia entre as partes do rosto', 'Bigode chinês', 'Sorriso triste'];
+  var FACE_GEOMETRY = {"feminino":[[[200,118],[200,65],"<path d=\"M118 151 Q121 95 200 73 Q278 95 282 151 Q200 140 118 151Z\"/>"],[[145,211],[91,182],"<ellipse cx=\"147\" cy=\"207\" rx=\"36\" ry=\"20\"/><ellipse cx=\"261\" cy=\"207\" rx=\"36\" ry=\"20\"/>"],[[126,260],[78,253],"<ellipse cx=\"126\" cy=\"263\" rx=\"35\" ry=\"30\"/><ellipse cx=\"281\" cy=\"263\" rx=\"35\" ry=\"30\"/>"],[[204,252],[276,232],"<path d=\"M191 202 Q181 241 178 272 Q188 293 204 291 Q220 293 233 272 Q223 239 217 202Z\"/>"],[[204,329],[298,340],"<path d=\"M151 323 Q180 310 204 314 Q226 310 258 323 Q249 350 204 354 Q162 350 151 323Z\"/>"],[[103,350],[77,392],"<path class=\"is-line\" d=\"M86 289 Q92 356 134 382 Q167 412 204 413 Q244 412 278 382 Q310 353 322 290\"/>"],[[204,390],[204,436],"<ellipse cx=\"204\" cy=\"388\" rx=\"37\" ry=\"22\"/>"],[[151,294],[89,307],"<path class=\"is-line\" d=\"M174 281 Q150 298 144 324\"/><path class=\"is-line\" d=\"M235 281 Q259 298 265 324\"/>"]],"masculino":[[[203,121],[203,66],"<path d=\"M111 153 Q118 100 201 78 Q281 100 296 153 Q201 141 111 153Z\"/>"],[[144,204],[91,179],"<ellipse cx=\"145\" cy=\"200\" rx=\"37\" ry=\"19\"/><ellipse cx=\"260\" cy=\"200\" rx=\"37\" ry=\"19\"/>"],[[120,251],[74,245],"<ellipse cx=\"122\" cy=\"253\" rx=\"35\" ry=\"31\"/><ellipse cx=\"284\" cy=\"253\" rx=\"35\" ry=\"31\"/>"],[[204,247],[281,230],"<path d=\"M192 195 Q180 239 176 264 Q183 284 204 285 Q224 284 233 264 Q224 237 217 195Z\"/>"],[[204,323],[300,339],"<path d=\"M154 319 Q179 303 204 307 Q230 303 257 318 Q245 345 204 347 Q164 345 154 319Z\"/>"],[[100,349],[74,390],"<path class=\"is-line\" d=\"M83 286 Q86 351 129 387 Q166 418 204 419 Q245 419 281 386 Q317 352 322 286\"/>"],[[204,390],[204,439],"<ellipse cx=\"204\" cy=\"388\" rx=\"40\" ry=\"25\"/>"],[[151,286],[86,302],"<path class=\"is-line\" d=\"M174 273 Q150 292 144 320\"/><path class=\"is-line\" d=\"M235 273 Q259 292 265 320\"/>"]]};
+  function setGeometry(model) {
+    ZONES.forEach(function (z, i) { var v = FACE_GEOMETRY[model][i]; z.a = v[0]; z.l = v[1]; z.s = v[2]; });
+  }
+  setGeometry('feminino');
   var STEPS = 4;
   var sim = d.querySelector('[data-sim]');
   if (sim) (function () {
     var face = sim.querySelector('[data-face]');
+    var model = 'feminino', portrait = sim.querySelector('[data-model-image]');
+    var modelButtons = sim.querySelectorAll('[data-model-choice]');
+    function portraitSrc() { return 'img/rosto-' + model + '.webp'; }
     var zoneBox = sim.querySelector('[data-zones]'), empty = sim.querySelector('[data-empty]'), allBtn = sim.querySelector('[data-all]');
     var insight = sim.querySelector('[data-insight]'), issuesBox = sim.querySelector('[data-issues]');
     var bars = sim.querySelectorAll('.sim__bars i'), count = sim.querySelector('[data-sim-count]');
@@ -221,11 +230,14 @@
     var map = d.createElementNS(svgNS, 'svg');
     map.setAttribute('viewBox', '0 0 400 500'); map.setAttribute('class', 'zmap'); map.setAttribute('aria-hidden', 'true');
     var links = d.createElementNS(svgNS, 'g'); links.setAttribute('class', 'zlinks');
+    function drawRegion(g, z) {
+      g.innerHTML = z.s;
+      g.querySelectorAll('.is-line').forEach(function (l) { var h = l.cloneNode(); h.setAttribute('class', 'hit'); g.appendChild(h); });
+    }
     var groups = ZONES.map(function (z, i) {
       var g = d.createElementNS(svgNS, 'g');
       g.setAttribute('class', 'zg'); g.style.setProperty('--i', i);
-      g.innerHTML = z.s;
-      g.querySelectorAll('.is-line').forEach(function (l) { var h = l.cloneNode(); h.setAttribute('class', 'hit'); g.appendChild(h); });
+      drawRegion(g, z);
       g.addEventListener('click', function () { toggle(z.k); });
       map.appendChild(g); return g;
     });
@@ -233,7 +245,7 @@
     face.appendChild(map);
     var labs = d.createElement('div'); labs.className = 'zlabs'; labs.setAttribute('aria-hidden', 'true');
     var labels = ZONES.map(function (z) {
-      var t = d.createElement('span'); t.className = 'zlab'; t.textContent = z.n;
+      var t = d.createElement('span'); t.className = 'zlab'; t.textContent = z.n.split(' / ')[0];
       t.style.left = (z.l[0] / 4) + '%'; t.style.top = (z.l[1] / 5) + '%';
       labs.appendChild(t); return t;
     });
@@ -249,6 +261,19 @@
       zoneBox.appendChild(r); return r;
     });
 
+    function chooseModel(next) {
+      if (!FACE_GEOMETRY[next] || next === model) return;
+      model = next; sim.dataset.model = model; setGeometry(model);
+      portrait.src = portraitSrc();
+      portrait.alt = 'Modelo facial ' + model + ' ilustrativo, gerado por inteligência artificial';
+      modelButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.modelChoice === model)); });
+      ZONES.forEach(function (z, i) {
+        drawRegion(groups[i], z);
+        labels[i].style.left = (z.l[0] / 4) + '%'; labels[i].style.top = (z.l[1] / 5) + '%';
+      });
+      paint(); shot = null; finish();
+    }
+    modelButtons.forEach(function (b) { b.addEventListener('click', function () { chooseModel(b.dataset.modelChoice); }); });
     function picked() { return ZONES.filter(function (z) { return sel[z.k]; }); }
     function toggle(k) {
       sel[k] = !sel[k];
@@ -374,7 +399,7 @@
       var row = sim.querySelector('[data-sum-issues-row]');
       row.hidden = !x.issues.length;
       sim.querySelector('[data-sum-issues]').textContent = x.issues.length ? cap(lst(x.issues.map(function (t) { return t.toLowerCase(); }))) : '';
-      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site. Quero cuidar ' + x.areasMsg + ', mantendo ' + x.keep + '.' +
+      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site (modelo ' + model + '). Quero cuidar ' + x.areasMsg + ', mantendo ' + x.keep + '.' +
         (x.issues.length ? ' O que mais me incomoda: ' + lst(x.issues.map(function (t) { return t.toLowerCase(); })) + '.' : '') +
         (pref ? ' Prefiro um horário ' + pref + '.' : '') + ' Gostaria de agendar uma avaliação.';
       sim.querySelector('[data-send]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
@@ -400,7 +425,7 @@
       var shapes = (x.all ? ZONES : x.on).map(function (z) { return z.s.replace(/class="is-line"/g, 'fill="none"'); }).join('');
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="' + Wc + '" height="' + Hc + '"><g fill="rgba(231,204,142,0.2)" stroke="#E7CC8E" stroke-width="1.6">' + shapes + '</g></svg>';
       var fontsReady = d.fonts && d.fonts.load ? Promise.all([d.fonts.load('60px "Gilda Display"'), d.fonts.load('30px "Hanken Grotesk"')]).catch(function () {}) : Promise.resolve();
-      return Promise.all([loadImg('img/rosto-1100.webp'), loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)), loadImg('img/logo-mark.svg'), fontsReady]).then(function (r) {
+      return Promise.all([loadImg(portraitSrc()), loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)), loadImg('img/logo-mark.svg'), fontsReady]).then(function (r) {
         var c = d.createElement('canvas'); c.width = Wc; c.height = Hc;
         var ctx = c.getContext('2d');
         ctx.drawImage(r[0], 0, 0, Wc, Hc);

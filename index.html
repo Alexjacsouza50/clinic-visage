@@ -128,10 +128,14 @@
       <h2 id="sim-title" data-reveal>Mostre onde você quer cuidar.</h2>
       <p>Leva menos de um minuto. A Dra. Sabrina recebe a sua escolha pelo WhatsApp.</p>
     </div>
-    <div class="sim__card" data-sim>
+    <div class="sim__card" data-sim data-model="feminino">
+      <div class="sim__models" role="group" aria-label="Escolha o modelo facial">
+        <div class="sim__model-copy"><strong>Escolha o modelo facial</strong><small>Rostos ilustrativos gerados por IA</small></div>
+        <div class="sim__model-switch"><button type="button" data-model-choice="feminino" aria-pressed="true">Feminino</button><button type="button" data-model-choice="masculino" aria-pressed="false">Masculino</button></div>
+      </div>
       <div class="sim__photo">
         <div class="sim__face" data-face>
-          <img src="img/rosto-1100.webp" srcset="img/rosto-720.webp 720w, img/rosto-1100.webp 1100w, img/rosto-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 56vw" width="1100" height="1375" alt="Rosto da Dra. Sabrina Alves, com as mãos junto ao rosto" loading="lazy">
+          <img src="img/rosto-feminino.webp" width="480" height="600" alt="Modelo facial feminino ilustrativo, gerado por inteligência artificial" data-model-image loading="lazy">
           <!-- pontos criados pelo app.js -->
         </div>
       </div>

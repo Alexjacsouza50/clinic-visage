@@ -643,3 +643,12 @@ svg{display:block}
 
 /* Cabeçalho de vidro leitoso para preservar a leitura da marca sobre o degradê. */
 body:has(.hero--institutional) .top__pill {background:rgba(251,247,244,.92);border-color:rgba(255,255,255,.78);box-shadow:0 10px 45px rgba(43,36,32,.12);}
+
+/* Modelos ilustrativos Full Face */
+.sim__models{flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 28px;background:#382b23;border-bottom:1px solid rgba(230,207,171,.16);box-sizing:border-box}
+.sim__model-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.sim__model-copy strong{font-weight:500;font-size:1rem;color:#fff8ef}.sim__model-copy small{color:#d0bfb0;font-size:.77rem;line-height:1.4}
+.sim__model-switch{display:flex;gap:3px;padding:4px;border:1px solid rgba(231,204,142,.24);border-radius:999px;flex-shrink:0;background:rgba(0,0,0,.13)}
+.sim__model-switch button{font:inherit;font-size:.85rem;font-weight:500;min-height:44px;padding:0 20px;border:0;border-radius:999px;color:#f4e9dc;background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.sim__model-switch button[aria-pressed="true"]{background:linear-gradient(120deg,#c6a16b,#ecd6a9 56%,#c5a06a);color:#2b2420}.sim__model-switch button:focus-visible{outline:2px solid #f8e4ae;outline-offset:2px}
+.sim__photo::before{background-image:url(img/rosto-feminino.webp)}.sim__card[data-model="masculino"] .sim__photo::before{background-image:url(img/rosto-masculino.webp)}
+@media(max-width:600px){.sim__models{padding:18px 20px;flex-direction:column;align-items:stretch;gap:12px}.sim__model-switch{width:100%;box-sizing:border-box}.sim__model-switch button{flex:1;padding:0 10px}.sim__model-copy{text-align:center}}
