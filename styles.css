@@ -652,3 +652,17 @@ body:has(.hero--institutional) .top__pill {background:rgba(251,247,244,.92);bord
 .sim__model-switch button[aria-pressed="true"]{background:linear-gradient(120deg,#c6a16b,#ecd6a9 56%,#c5a06a);color:#2b2420}.sim__model-switch button:focus-visible{outline:2px solid #f8e4ae;outline-offset:2px}
 .sim__photo::before{background-image:url(img/rosto-feminino.webp)}.sim__card[data-model="masculino"] .sim__photo::before{background-image:url(img/rosto-masculino.webp)}
 @media(max-width:600px){.sim__models{padding:18px 20px;flex-direction:column;align-items:stretch;gap:12px}.sim__model-switch{width:100%;box-sizing:border-box}.sim__model-switch button{flex:1;padding:0 10px}.sim__model-copy{text-align:center}}
+
+/* Refinamento mobile: ações de abertura e seleção facial */
+.hero--institutional .hero__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;max-width:620px}
+.hero--institutional .hero__actions .btn{width:100%;box-sizing:border-box;min-height:60px;padding:12px 18px;text-align:center;font-size:clamp(.9rem,1.2vw,1rem);line-height:1.3}
+.hero--institutional .hero__actions .wa-link{background:rgba(255,255,255,.035);border:1px solid rgba(235,204,154,.48);color:#fff6e9;justify-content:center;gap:10px;box-shadow:none}
+.hero--institutional .hero__actions .wa-link .btn__ic{width:20px;height:20px;flex:none;color:#e5c58e}
+.hero--institutional .hero__actions .wa-link:hover{background:rgba(255,255,255,.09);border-color:#e5c58e}
+.hero--institutional .hero__actions .btn:focus-visible{outline:2px solid #f8e4ae;outline-offset:3px}
+.sim__zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;align-items:stretch}
+.sim__zones .zone{min-height:64px;width:100%;min-width:0;box-sizing:border-box;border-radius:15px;padding:12px 13px;gap:10px;white-space:normal;align-items:center;text-align:left}
+.zone__copy{display:flex;flex-direction:column;gap:4px;min-width:0;line-height:1.25}.zone__title{font-size:.94rem;font-weight:500;overflow-wrap:normal}.zone__sub{font-size:.73rem;font-weight:400;line-height:1.3;color:#d0bfb0}.sim__zones .zone[aria-pressed="true"] .zone__sub{color:#f2d9a2}
+.sim__meta{gap:8px 14px;margin-top:18px;align-items:center}.sim__meta .sim__all{min-height:44px;padding:6px 0}.sim__nav .btn{min-height:56px;white-space:normal;text-align:center}
+@media(max-width:900px){.hero--institutional .hero__actions{grid-template-columns:minmax(0,1fr);max-width:480px;gap:10px}.hero--institutional .hero__actions .btn{font-size:1rem;min-height:56px}.sim__zones{gap:8px}.sim__zones .zone{padding:11px 10px;gap:8px;min-height:66px}.zone__title{font-size:.88rem}.zone__sub{font-size:.71rem}.sim__meta{justify-content:space-between}}
+@media(max-width:350px){.sim__zones .zone{padding:10px 8px;gap:6px}.zone__title{font-size:.82rem}.zone__sub{font-size:.68rem}.sim__meta{align-items:flex-start;flex-direction:column;gap:0}}

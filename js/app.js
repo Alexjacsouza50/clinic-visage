@@ -254,12 +254,17 @@
     var rows = ZONES.map(function (z, i) {
       var r = d.createElement('button');
       r.type = 'button'; r.className = 'zone'; r.setAttribute('aria-pressed', 'false');
-      r.textContent = z.n;
+      var parts = z.n.split(' / '), copy = d.createElement('span'), title = d.createElement('span');
+      copy.className = 'zone__copy'; title.className = 'zone__title'; title.textContent = parts[0]; copy.appendChild(title);
+      if (parts.length > 1) { var sub = d.createElement('small'); sub.className = 'zone__sub'; sub.textContent = parts[1].charAt(0).toUpperCase() + parts[1].slice(1); copy.appendChild(sub); }
+      r.appendChild(copy);
       r.addEventListener('click', function () { toggle(z.k); });
       ['mouseenter', 'focus'].forEach(function (e) { r.addEventListener(e, function () { groups[i].classList.add('is-hint'); }); });
       ['mouseleave', 'blur'].forEach(function (e) { r.addEventListener(e, function () { groups[i].classList.remove('is-hint'); }); });
       zoneBox.appendChild(r); return r;
     });
+
+    ['testa','olhar','malar','nariz','bigode','labios','contorno','queixo'].forEach(function (k) { zoneBox.appendChild(rows[ZONES.findIndex(function (z) { return z.k === k; })]); });
 
     function chooseModel(next) {
       if (!FACE_GEOMETRY[next] || next === model) return;
@@ -321,7 +326,7 @@
       } else insight.hidden = true;
       empty.textContent = !on.length ? 'Nenhuma área marcada ainda.' : on.length === ZONES.length ? 'O rosto todo marcado.' : on.length === 1 ? '1 área marcada.' : on.length + ' áreas marcadas.';
       empty.classList.toggle('is-on', on.length > 0);
-      allBtn.textContent = on.length === ZONES.length ? 'Desmarcar tudo' : 'Quero o rosto todo';
+      allBtn.textContent = on.length === ZONES.length ? 'Desmarcar tudo' : 'Selecionar rosto inteiro';
     }
 
     /* passo 2: incômodos, por região ou gerais */
@@ -399,7 +404,7 @@
       var row = sim.querySelector('[data-sum-issues-row]');
       row.hidden = !x.issues.length;
       sim.querySelector('[data-sum-issues]').textContent = x.issues.length ? cap(lst(x.issues.map(function (t) { return t.toLowerCase(); }))) : '';
-      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site (modelo ' + model + '). Quero cuidar ' + x.areasMsg + ', mantendo ' + x.keep + '.' +
+      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site (modelo ' + model + '). Gostaria de avaliar ' + x.areas + ', mantendo ' + x.keep + '.' +
         (x.issues.length ? ' O que mais me incomoda: ' + lst(x.issues.map(function (t) { return t.toLowerCase(); })) + '.' : '') +
         (pref ? ' Prefiro um horário ' + pref + '.' : '') + ' Gostaria de agendar uma avaliação.';
       sim.querySelector('[data-send]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
