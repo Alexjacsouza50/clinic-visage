@@ -563,11 +563,11 @@ svg{display:block}
     radial-gradient(ellipse at 0% 98%,rgba(0,0,0,.18),transparent 52%);
 }
 .hero--institutional .hero__text {
-  position: relative; width: 60%; z-index: 2;
+  position: relative; width: 57%; z-index: 2;
   padding: 150px 0 94px clamp(28px,7vw,112px);
 }
 .hero--institutional .hero__title {
-  color:#fff9f0; font-size:clamp(3.5rem,5.8vw,6.15rem);
+  color:#fff9f0; font-size:clamp(3.5rem,5.3vw,5.75rem);
   line-height:.98; letter-spacing:-.04em; max-width:10.6em;
   text-shadow:0 14px 50px rgba(28,20,15,.12);
 }
@@ -601,8 +601,7 @@ svg{display:block}
   background: radial-gradient(circle,rgba(238,199,135,.12),transparent 66%);
 }
 .hero--institutional .hero__brand-panel::after {
-  content:""; position:absolute; inset:0; background:linear-gradient(90deg,#332620 0%,transparent 35%);
-  opacity:.35; pointer-events:none;
+  content:none;
 }
 .hero__seal {
   width:76%; position:relative; display:flex; flex-direction:column;
@@ -610,7 +609,7 @@ svg{display:block}
   padding-top:35px; margin-left:12%; text-align:center; z-index:2;
 }
 .hero--institutional .hero__seal img {
-  width:clamp(210px,27vw,430px); height:auto; max-width:100%;
+  width:clamp(200px,24vw,385px); height:auto; max-width:100%;
   object-fit:contain; object-position:center;
   filter: drop-shadow(0 18px 45px rgba(32,21,15,.24)); opacity:.83;
 }
@@ -635,9 +634,12 @@ svg{display:block}
   .hero__seal {position:absolute;top:10%;right:-17%;width:65%;height:auto;margin:0;padding:0;}
   .hero--institutional .hero__seal img {width:100%;height:auto;}
   .hero__seal-name,.hero__seal-sub {display:none;}
-  .hero--institutional .hero__brand-panel::after {background:linear-gradient(90deg,#332620 0%,transparent 60%);opacity:.45;}
+  .hero--institutional .hero__brand-panel::after {content:none;}
 }
 @media (max-width: 560px) {
   .hero--institutional {padding:112px var(--pad) 92px;}
   .hero--institutional .hero__actions .wa-link {min-height:44px;}
 }
+
+/* Cabeçalho de vidro leitoso para preservar a leitura da marca sobre o degradê. */
+body:has(.hero--institutional) .top__pill {background:rgba(251,247,244,.92);border-color:rgba(255,255,255,.78);box-shadow:0 10px 45px rgba(43,36,32,.12);}
