@@ -729,3 +729,23 @@ body:has(.hero--institutional) .top__pill {background:rgba(251,247,244,.92);bord
   .xcard__n{grid-column:2;grid-row:1;font-size:.8rem}.xcard__ic{grid-column:1;grid-row:1/span 3;margin:0;width:50px;height:50px;align-self:center}
   .xcard h3{grid-column:2;grid-row:2;margin:0;font-size:1.45rem}.xcard p{grid-column:2;grid-row:3;margin:3px 0 0}
 }
+
+/* Câmera e mapa facial personalizado — sem upload de fotos */
+.sim__models{flex-wrap:wrap;align-items:center}.sim__model-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sim__camera-open{min-height:48px;font-size:.88rem;padding:0 17px;gap:8px}.sim__camera-open svg{width:20px;height:20px;flex:none}
+.sim__camera-open[aria-pressed="true"]{box-shadow:0 0 0 2px #e7cc8e}
+.sim__photo-notice{width:100%;margin:0;font-size:.84rem;color:#f2d9a2;line-height:1.4}
+.sim__card[data-model="foto"] .sim__photo::before{background:radial-gradient(ellipse,#624b3b,#2b2420)}
+.sim__card[data-model="foto"] .sim__face img{mask-image:none;-webkit-mask-image:none}
+html.camera-open{overflow:hidden}
+.facecam{border:1px solid rgba(231,204,142,.24);background:#30251f;color:#fff8ed;width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border-radius:24px;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px rgba(0,0,0,.55)}
+.facecam::backdrop{background:rgba(23,17,14,.83);backdrop-filter:blur(8px)}
+.facecam__head{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.facecam__head h2{font-size:1.65rem;line-height:1.05;text-wrap:balance}.facecam__eyebrow{font-size:.62rem;letter-spacing:.12em;color:#e7cc8e;margin-bottom:6px}
+.facecam__close{width:44px;height:44px;flex:none;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:transparent;color:white;font-size:1.65rem;cursor:pointer}
+.facecam__view{height:min(48dvh,450px);min-height:220px;position:relative;overflow:hidden;background:#191410}
+.facecam__view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.facecam__oval{position:absolute;width:min(60%,30dvh);aspect-ratio:1/1.46;left:50%;top:46%;transform:translate(-50%,-50%);border:2px dashed #ead19a;border-radius:50%;box-shadow:0 0 0 100vmax rgba(15,10,8,.38);pointer-events:none}
+.facecam__oval.ok{border-style:solid;border-color:#c5e0b0;box-shadow:0 0 0 100vmax rgba(15,10,8,.25),0 0 18px rgba(197,224,176,.4)}
+.facecam__status{position:absolute;left:12px;right:12px;bottom:12px;border-radius:12px;background:rgba(32,24,19,.86);padding:10px;color:#fff;font-size:.9rem;text-align:center}
+.facecam__footer{display:grid;gap:10px;padding:16px 20px 20px;text-align:center}.facecam__footer>p{font-size:.82rem;line-height:1.45;color:#dccabc}.facecam__footer .btn:disabled{opacity:.48;cursor:not-allowed;transform:none}.facecam__file{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(231,204,142,.3);border-radius:999px;font-size:.9rem;color:#f2d9a2}.facecam__file:focus-within{outline:2px solid #e7cc8e}.facecam__footer .facecam__privacy{font-size:.72rem}
+@media(max-width:600px){.sim__model-actions{width:100%;display:grid;grid-template-columns:1fr;gap:9px}.sim__camera-open{width:100%}.sim__model-switch{width:100%}.facecam{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:20px}.facecam__head{padding:14px 16px}.facecam__footer{padding:14px 16px 16px}.facecam__view{height:42dvh}}

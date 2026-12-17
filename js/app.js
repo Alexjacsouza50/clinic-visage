@@ -252,9 +252,9 @@
   var sim = d.querySelector('[data-sim]');
   if (sim) (function () {
     var face = sim.querySelector('[data-face]');
-    var model = 'feminino', portrait = sim.querySelector('[data-model-image]');
+    var model = 'feminino', portrait = sim.querySelector('[data-model-image]'), ownPhoto = null;
     var modelButtons = sim.querySelectorAll('[data-model-choice]');
-    function portraitSrc() { return 'img/rosto-' + model + '.webp'; }
+    function portraitSrc() { return model === 'foto' ? ownPhoto : 'img/rosto-' + model + '.webp'; }
     var zoneBox = sim.querySelector('[data-zones]'), empty = sim.querySelector('[data-empty]'), allBtn = sim.querySelector('[data-all]');
     var insight = sim.querySelector('[data-insight]'), issuesBox = sim.querySelector('[data-issues]');
     var bars = sim.querySelectorAll('.sim__bars i'), count = sim.querySelector('[data-sim-count]');
@@ -304,12 +304,15 @@
 
     ['testa','olhar','malar','nariz','bigode','labios','contorno','queixo'].forEach(function (k) { zoneBox.appendChild(rows[ZONES.findIndex(function (z) { return z.k === k; })]); });
 
-    function chooseModel(next) {
-      if (!FACE_GEOMETRY[next] || next === model) return;
+    function chooseModel(next, refresh) {
+      if (!FACE_GEOMETRY[next] || (next === 'foto' && !ownPhoto) || (next === model && !refresh)) return;
       model = next; sim.dataset.model = model; setGeometry(model);
       portrait.src = portraitSrc();
-      portrait.alt = 'Modelo facial ' + model + ' ilustrativo, gerado por inteligência artificial';
+      portrait.alt = model === 'foto' ? 'Sua foto com mapa facial ilustrativo' : 'Modelo facial ' + model + ' ilustrativo, gerado por inteligência artificial';
       modelButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.modelChoice === model)); });
+      sim.querySelector('[data-camera-open]').setAttribute('aria-pressed',String(model === 'foto'));
+      sim.querySelector('[data-camera-label]').textContent = model === 'foto' ? 'Tirar outra foto' : 'Usar minha câmera';
+      if (model !== 'foto') { ownPhoto = null; delete FACE_GEOMETRY.foto; sim.querySelector('[data-photo-notice]').hidden = true; }
       ZONES.forEach(function (z, i) {
         drawRegion(groups[i], z);
         labels[i].style.left = (z.l[0] / 4) + '%'; labels[i].style.top = (z.l[1] / 5) + '%';
@@ -317,6 +320,160 @@
       paint(); shot = null; finish();
     }
     modelButtons.forEach(function (b) { b.addEventListener('click', function () { chooseModel(b.dataset.modelChoice); }); });
+
+    /* Foto própria: lógica de enquadramento e Face Landmarker adaptada do site Dra. Jane. */
+    var dialog = d.querySelector('[data-camera-dialog]'), cam = dialog.querySelector('[data-camera-video]');
+    var view = dialog.querySelector('[data-camera-view]'), oval = dialog.querySelector('[data-camera-oval]');
+    var hint = dialog.querySelector('[data-camera-status]'), shutter = dialog.querySelector('[data-camera-capture]');
+    var file = dialog.querySelector('[data-camera-file]'), openButton = sim.querySelector('[data-camera-open]');
+    var detector = null, detectorPromise = null, stream = null, tick = null, token = 0, busy = false, stable = 0, prev = null, lastTs = 0, peak = 0;
+    var MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    var LM = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+    var sharpCanvas = d.createElement('canvas'); sharpCanvas.width = sharpCanvas.height = 96;
+    var sharpCtx = sharpCanvas.getContext('2d',{willReadFrequently:true});
+    function say(t) { if(hint.textContent !== t) hint.textContent = t; }
+    function loadDetector() {
+      if (detectorPromise) return detectorPromise;
+      detectorPromise = import(MP+'/vision_bundle.mjs').then(async function(v) {
+        var fs = await v.FilesetResolver.forVisionTasks(MP+'/wasm');
+        function opts(delegate) { return {baseOptions:{modelAssetPath:LM,delegate:delegate},runningMode:'VIDEO',numFaces:1}; }
+        try { detector = await v.FaceLandmarker.createFromOptions(fs,opts('GPU')); } catch(e) { detector = await v.FaceLandmarker.createFromOptions(fs,opts('CPU')); }
+        return detector;
+      }).catch(function(){detectorPromise=null;return null;});
+      return detectorPromise;
+    }
+    function detect(input) {
+      if(!detector) return null;
+      try { lastTs = Math.max(lastTs+1,performance.now()); var r = detector.detectForVideo(input,lastTs); return r.faceLandmarks && r.faceLandmarks[0] || null; } catch(e) { return null; }
+    }
+    function stopCamera() {
+      clearInterval(tick); tick=null;
+      if(stream) {stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+      cam.srcObject=null; shutter.disabled=true;
+    }
+    function closeCamera() {
+      token++; busy=false; stopCamera();
+      if(dialog.open) dialog.close();
+    }
+    dialog.querySelector('[data-camera-close]').addEventListener('click',closeCamera);
+    dialog.addEventListener('cancel',function(e){e.preventDefault();closeCamera();});
+    dialog.addEventListener('close',function(){stopCamera();root.classList.remove('camera-open'); if(lenis) lenis.start();openButton.focus({preventScroll:true});});
+    W.addEventListener('pagehide',function(){token++;stopCamera();});
+    d.addEventListener('visibilitychange',function(){if(d.hidden && dialog.open) closeCamera();});
+    function sharpness(L) {
+      if(!sharpCtx) return 0;
+      var vw=cam.videoWidth,vh=cam.videoHeight, left=Math.min(L[234].x,L[454].x)*vw, top=L[10].y*vh;
+      var width=Math.abs(L[454].x-L[234].x)*vw, height=(L[152].y-L[10].y)*vh;
+      if(width<8||height<8) return 0;
+      try {
+        sharpCtx.drawImage(cam,left,top,width,height,0,0,96,96);
+        var data=sharpCtx.getImageData(0,0,96,96).data,g=new Float32Array(9216),mean=0,acc=0,n=0;
+        for(var i=0;i<g.length;i++){g[i]=.299*data[i*4]+.587*data[i*4+1]+.114*data[i*4+2];mean+=g[i];}
+        mean/=g.length;if(mean<12)return 0;
+        for(var y=1;y<95;y++)for(var x=1;x<95;x++){var p=y*96+x,v=4*g[p]-g[p-1]-g[p+1]-g[p-96]-g[p+96];acc+=v*v;n++;}
+        return acc/n/(mean*mean)*100;
+      } catch(e){return 0;}
+    }
+    function checkFrame() {
+      if(busy||!cam.videoWidth||!detector)return;
+      var L=detect(cam);if(!L){stable=0;prev=null;oval.classList.remove('ok');shutter.disabled=true;say('Centralize o rosto no oval.');return;}
+      var r=view.getBoundingClientRect(),o=oval.getBoundingClientRect(),vw=cam.videoWidth,vh=cam.videoHeight,s=Math.max(r.width/vw,r.height/vh),dx=(r.width-vw*s)/2,dy=(r.height-vh*s)/2;
+      var X=function(i){return r.width-(L[i].x*vw*s+dx);},Y=function(i){return L[i].y*vh*s+dy;};
+      var top=Y(10),bot=Y(152),fh=bot-top,cx=(X(234)+X(454))/2,cy=(top+bot)/2;
+      var ratio=fh/o.height,angle=Math.abs(Math.atan2(Y(263)-Y(33),X(263)-X(33))*180/Math.PI);angle=Math.min(angle,180-angle);
+      var centerX=o.left-r.left+o.width/2,centerY=o.top-r.top+o.height/2;
+      var still=prev&&Math.abs(cx-prev.cx)<o.width*.035&&Math.abs(cy-prev.cy)<o.height*.035&&Math.abs(fh-prev.fh)<o.height*.035;
+      prev={cx:cx,cy:cy,fh:fh};var sp=sharpness(L);peak=Math.max(sp,peak*.99);
+      var msg='',good=false;
+      if(ratio<.58)msg='Aproxime um pouco o rosto.';
+      else if(ratio>1.01)msg='Afaste um pouco o rosto.';
+      else if(Math.abs(cx-centerX)>o.width*.17||Math.abs(cy-centerY)>o.height*.15)msg='Centralize seu rosto no oval.';
+      else if(angle>8)msg='Mantenha a cabeça reta.';
+      else if(!still)msg='Mantenha o aparelho firme.';
+      else if(sp<.12||sp<peak*.6)msg='Ajustando o foco…';
+      else {good=true;msg='Perfeito! Mantenha a posição.';}
+      shutter.disabled=!good;oval.classList.toggle('ok',good);stable=good?stable+1:0;
+      say(good?'Captura automática em '+Math.max(1,Math.ceil((10-stable)*.16))+' s…':msg);
+      if(stable>=10)capture();
+    }
+    async function openCamera() {
+      if(dialog.open)return;
+      var id=++token;busy=false;stable=0;prev=null;peak=0;shutter.disabled=true;oval.classList.remove('ok');
+      dialog.showModal();root.classList.add('camera-open');if(lenis)lenis.stop();say('Abrindo a câmera e preparando o mapa facial…');
+      var lm=loadDetector();
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('Câmera indisponível. Escolha uma foto da galeria.');return;}
+      try {
+        var nextStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});
+        if(id!==token||!dialog.open){nextStream.getTracks().forEach(function(t){t.stop();});return;}
+        stream=nextStream;cam.srcObject=stream;await cam.play();
+        if(id!==token)return;
+        say('Preparando a detecção facial…');
+        var tr=stream.getVideoTracks()[0];try{var cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.indexOf('continuous')>=0)await tr.applyConstraints({advanced:[{focusMode:'continuous'}]});}catch(e){}
+        if(!await lm){if(id===token)say('Detecção indisponível. Tente novamente ou use um modelo ilustrativo.');return;}
+        if(id!==token)return;
+        say('Encaixe seu rosto no oval.');tick=setInterval(checkFrame,160);
+      }catch(e){if(id===token){stopCamera();say('Não foi possível acessar a câmera. Libere a permissão ou escolha uma foto.');}}
+    }
+    openButton.addEventListener('click',openCamera);
+    function capture() {
+      if(busy||shutter.disabled||!cam.videoWidth)return;
+      var canvas=d.createElement('canvas');canvas.width=cam.videoWidth;canvas.height=cam.videoHeight;
+      var ctx=canvas.getContext('2d');ctx.translate(canvas.width,0);ctx.scale(-1,1);ctx.drawImage(cam,0,0);
+      stopCamera();processPhoto(canvas);
+    }
+    shutter.addEventListener('click',capture);
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0];file.value='';if(!f||busy)return;
+      stopCamera();var id=token,url=URL.createObjectURL(f),im=new Image();
+      im.onload=function(){URL.revokeObjectURL(url);if(id!==token)return;var k=Math.min(1,1800/Math.max(im.width,im.height));var cv=d.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);processPhoto(cv);};
+      im.onerror=function(){URL.revokeObjectURL(url);if(id===token)say('Não consegui abrir a imagem. Escolha outra foto.');};im.src=url;
+    });
+    function clamp(v,a,b){return Math.max(a,Math.min(v,b));}
+    function geometry(L,srcW,srcH,left,top,cw,ch) {
+      var P=function(i){return [(L[i].x*srcW-left)/cw*400,(L[i].y*srcH-top)/ch*500];};
+      var F=P(10),B=P(152),C1=P(234),C2=P(454),fw=Math.abs(C1[0]-C2[0]),fh=B[1]-F[1],cx=(C1[0]+C2[0])/2;
+      function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+      function avg(a,b){return mix(a,b,.5);}
+      function pt(p){return p.map(function(v){return +v.toFixed(1);}).join(' ');}
+      function ellipse(p,rx,ry){return '<ellipse cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" rx="'+Math.max(4,rx).toFixed(1)+'" ry="'+Math.max(4,ry).toFixed(1)+'"/>';}
+      function line(ps){return '<path class="is-line" d="M'+ps.map(pt).join(' L')+'"/>';}
+      function poly(ps){return '<path d="M'+ps.map(pt).join(' L')+' Z"/>';}
+      function anchor(p,dx,dy,shape){return [p,[clamp(p[0]+dx,45,355),clamp(p[1]+dy,20,475)],shape];}
+      var eye1=avg(P(33),P(133)),eye2=avg(P(362),P(263));
+      var cheeks=[P(205),P(425)],lip=avg(P(0),P(17)),chin=mix(B,P(17),.32),nose=avg(P(6),P(4)),forehead=mix(F,P(9),.46);
+      return [
+        anchor(forehead,0,-fh*.13,poly([P(103),P(67),F,P(297),P(332),P(334),P(9),P(105)])),
+        anchor(eye1,-fw*.2,-fh*.08,ellipse(eye1,fw*.125,fh*.075)+ellipse(eye2,fw*.125,fh*.075)),
+        anchor(cheeks[0],-fw*.17,0,ellipse(cheeks[0],fw*.115,fh*.10)+ellipse(cheeks[1],fw*.115,fh*.10)),
+        anchor(nose,fw*.20,-fh*.035,poly([P(168),P(98),P(2),P(327)])),
+        anchor(lip,fw*.22,fh*.06,poly([61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146].map(P))),
+        anchor(P(136),-fw*.12,fh*.13,line([234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454].map(P))),
+        anchor(chin,0,fh*.13,ellipse(chin,fw*.13,fh*.065)),
+        anchor(mix(P(98),P(61),.6),-fw*.20,fh*.02,line([P(98),P(206),P(57)])+line([P(327),P(426),P(287)]))
+      ];
+    }
+    async function processPhoto(canvas) {
+      var id=token;busy=true;say('Ajustando as marcações ao seu rosto…');
+      try {
+        if(!await loadDetector())throw Error('model');
+        if(id!==token)return;
+        var L=detect(canvas);if(!L){say('Não encontramos um rosto nítido. Escolha outra foto frontal ou feche para usar um modelo.');return;}
+        var w=canvas.width,hh=canvas.height,fw=Math.abs(L[234].x-L[454].x)*w,fh=(L[152].y-L[10].y)*hh;
+        if(fw<20||fh<30)throw Error('face');
+        var ch=Math.max(fh/.69,fw*1.35/.8),cw=ch*.8,k=Math.min(1,w/cw,hh/ch);cw*=k;ch*=k;
+        var left=clamp((L[234].x+L[454].x)*w/2-cw/2,0,w-cw),top=clamp(L[10].y*hh-(ch-fh)*.45,0,hh-ch);
+        var out=d.createElement('canvas');out.width=800;out.height=1000;out.getContext('2d').drawImage(canvas,left,top,cw,ch,0,0,800,1000);
+        var L2=detect(out);
+        FACE_GEOMETRY.foto=L2?geometry(L2,800,1000,0,0,800,1000):geometry(L,w,hh,left,top,cw,ch);
+        ownPhoto=out.toDataURL('image/jpeg',.9);
+        chooseModel('foto',true);
+        if(step!==1)show(1);
+        var notice=sim.querySelector('[data-photo-notice]');notice.textContent='Mapa facial ajustado à sua foto. Selecione as regiões que deseja avaliar.';notice.hidden=false;
+        closeCamera();sim.querySelector('[data-face]').scrollIntoView({block:'nearest',behavior:'auto'});
+      }catch(e){if(id===token)say('Não foi possível ajustar o mapa. Tente outra foto ou use um modelo ilustrativo.');}
+      finally{if(id===token)busy=false;}
+    }
+
     function picked() { return ZONES.filter(function (z) { return sel[z.k]; }); }
     function toggle(k) {
       sel[k] = !sel[k];
@@ -442,7 +599,7 @@
       var row = sim.querySelector('[data-sum-issues-row]');
       row.hidden = !x.issues.length;
       sim.querySelector('[data-sum-issues]').textContent = x.issues.length ? cap(lst(x.issues.map(function (t) { return t.toLowerCase(); }))) : '';
-      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site (modelo ' + model + '). Gostaria de avaliar ' + x.areas + ', mantendo ' + x.keep + '.' +
+      var msg = 'Olá, Dra. Sabrina! ' + (x.name ? 'Sou ' + x.name + '. ' : '') + 'Fiz a simulação Full Face no site' + (model === 'foto' ? ' com minha foto' : ' (modelo ' + model + ')') + '. Gostaria de avaliar ' + x.areas + ', mantendo ' + x.keep + '.' +
         (x.issues.length ? ' O que mais me incomoda: ' + lst(x.issues.map(function (t) { return t.toLowerCase(); })) + '.' : '') +
         (pref ? ' Prefiro um horário ' + pref + '.' : '') + ' Gostaria de agendar uma avaliação.';
       sim.querySelector('[data-send]').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
@@ -517,7 +674,7 @@
         if (target === STEPS) { finish(); prepShot(); }
       } else if (b.hasAttribute('data-back')) { target = Math.max(1, step - 1); dir = -1; }
       else if (b.hasAttribute('data-restart')) {
-        sel = {}; issues = {}; pref = ''; last = null; nameIn.value = ''; shot = null;
+        sel = {}; issues = {}; pref = ''; last = null; nameIn.value = ''; shot = null; if(model === 'foto') chooseModel('feminino');
         prefBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
         paint(); target = 1; dir = -1;
       }

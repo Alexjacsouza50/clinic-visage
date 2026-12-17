@@ -130,8 +130,8 @@
     </div>
     <div class="sim__card" data-sim data-model="feminino">
       <div class="sim__models" role="group" aria-label="Escolha o modelo facial">
-        <div class="sim__model-copy"><strong>Escolha o modelo facial</strong><small>Rostos ilustrativos gerados por IA</small></div>
-        <div class="sim__model-switch"><button type="button" data-model-choice="feminino" aria-pressed="true">Feminino</button><button type="button" data-model-choice="masculino" aria-pressed="false">Masculino</button></div>
+        <div class="sim__model-copy"><strong>Personalize sua simulação</strong><small>Use sua foto ou escolha um modelo ilustrativo.</small></div>
+        <div class="sim__model-actions"><button type="button" class="btn btn--gold sim__camera-open" data-camera-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span data-camera-label>Usar minha câmera</span></button><div class="sim__model-switch" role="group" aria-label="Modelos ilustrativos"><button type="button" data-model-choice="feminino" aria-pressed="true">Feminino</button><button type="button" data-model-choice="masculino" aria-pressed="false">Masculino</button></div></div><p class="sim__photo-notice" data-photo-notice role="status" hidden></p>
       </div>
       <div class="sim__photo">
         <div class="sim__face" data-face>
@@ -198,7 +198,7 @@
         </div>
       </div>
     </div>
-    <p class="sim__note">Nada do que você escolhe fica guardado no site.</p>
+    <p class="sim__note">Sua foto e suas escolhas são processadas apenas no navegador. Nada é enviado ou armazenado pela clínica automaticamente. A imagem pode ser salva por você ao final.</p>
   </div>
 </section>
 
@@ -269,39 +269,7 @@
       <a class="btn btn--dark" href="https://www.instagram.com/dra.sabrinaalves_/" target="_blank" rel="noopener"><svg class="btn__ic" aria-hidden="true"><use href="#i-ig"/></svg>Acompanhar no Instagram</a>
     </div>
   </div>
-  <div class="wrap reels">
-    <div class="reels__head">
-      <h3 class="reels__title">Full Face na prática</h3>
-      <a class="link" href="https://www.instagram.com/dra.sabrinaalves_/" target="_blank" rel="noopener">Ver todos no Instagram</a>
-    </div>
-    <ul class="reels__list" data-reels>
-      <li><a class="reel" href="https://www.instagram.com/p/DgOXks3xp4C/" target="_blank" rel="noopener" aria-label="Cada detalhe importa. Assistir no Instagram">
-        <video muted loop playsinline preload="none" poster="vid/detalhe.webp" data-src="vid/detalhe.mp4" aria-hidden="true"></video>
-        <span class="reel__ig" aria-hidden="true"><svg><use href="#i-ig"/></svg></span>
-        <span class="reel__cap"><span class="reel__t">Cada detalhe importa</span><span class="reel__go">Assistir no Instagram</span></span>
-      </a></li>
-      <li><a class="reel" href="https://www.instagram.com/p/De2cuWbTTKA/" target="_blank" rel="noopener" aria-label="Mais jovem, sem perder a identidade. Assistir no Instagram">
-        <video muted loop playsinline preload="none" poster="vid/ator.webp" data-src="vid/ator.mp4" aria-hidden="true"></video>
-        <span class="reel__ig" aria-hidden="true"><svg><use href="#i-ig"/></svg></span>
-        <span class="reel__cap"><span class="reel__t">Mais jovem, sem perder a identidade</span><span class="reel__go">Assistir no Instagram</span></span>
-      </a></li>
-      <li><a class="reel" href="https://www.instagram.com/p/DfkE2qgxWy-/" target="_blank" rel="noopener" aria-label="No consultório. Assistir no Instagram">
-        <video muted loop playsinline preload="none" poster="vid/consultorio.webp" data-src="vid/consultorio.mp4" aria-hidden="true"></video>
-        <span class="reel__ig" aria-hidden="true"><svg><use href="#i-ig"/></svg></span>
-        <span class="reel__cap"><span class="reel__t">No consultório</span><span class="reel__go">Assistir no Instagram</span></span>
-      </a></li>
-      <li><a class="reel" href="https://www.instagram.com/p/DdMihCQxDtc/" target="_blank" rel="noopener" aria-label="Preenchimento de olheiras. Assistir no Instagram">
-        <video muted loop playsinline preload="none" poster="vid/olheiras.webp" data-src="vid/olheiras.mp4" aria-hidden="true"></video>
-        <span class="reel__ig" aria-hidden="true"><svg><use href="#i-ig"/></svg></span>
-        <span class="reel__cap"><span class="reel__t">Preenchimento de olheiras</span><span class="reel__go">Assistir no Instagram</span></span>
-      </a></li>
-      <li><a class="reel" href="https://www.instagram.com/p/DchBjsRzUyy/" target="_blank" rel="noopener" aria-label="Recado da Dra. Sabrina. Assistir no Instagram">
-        <video muted loop playsinline preload="none" poster="vid/recado.webp" data-src="vid/recado.mp4" aria-hidden="true"></video>
-        <span class="reel__ig" aria-hidden="true"><svg><use href="#i-ig"/></svg></span>
-        <span class="reel__cap"><span class="reel__t">Recado da Dra. Sabrina</span><span class="reel__go">Assistir no Instagram</span></span>
-      </a></li>
-    </ul>
-  </div>
+
 </section>
 
 <!-- CUIDADOS -->
@@ -497,6 +465,11 @@
 </section>
 
 </main>
+<dialog class="facecam" data-camera-dialog aria-labelledby="facecam-title">
+  <div class="facecam__head"><div><p class="facecam__eyebrow">CLINIC VISAGE · FULL FACE</p><h2 id="facecam-title">Sua simulação começa aqui.</h2></div><button class="facecam__close" type="button" data-camera-close aria-label="Fechar câmera">×</button></div>
+  <div class="facecam__view" data-camera-view><video data-camera-video autoplay muted playsinline></video><div class="facecam__oval" data-camera-oval aria-hidden="true"></div><div class="facecam__status" data-camera-status role="status" aria-live="polite">Centralize seu rosto no guia.</div></div>
+  <div class="facecam__footer"><p>Olhe de frente, em um ambiente iluminado. A captura pode ocorrer automaticamente quando o rosto estiver centralizado e estável.</p><button type="button" class="btn btn--gold btn--block" data-camera-capture disabled>Tirar foto</button><label class="facecam__file">Escolher foto da galeria<input type="file" accept="image/*" data-camera-file class="sr"></label><p class="facecam__privacy">Sua imagem é analisada localmente para posicionar as marcações. Não é um diagnóstico ou previsão de resultado.</p></div>
+</dialog>
 
 <footer class="foot">
   <div class="wrap">
