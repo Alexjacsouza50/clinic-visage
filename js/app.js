@@ -109,17 +109,55 @@
   });
   d.querySelectorAll('details').forEach(function (x) { x.addEventListener('toggle', function () { if (W.ScrollTrigger) W.ScrollTrigger.refresh(); }); });
 
-  /* ---------- barra fixa do celular: some sobre a simulação, o contato e o rodapé ---------- */
+  /* ---------- procedimentos: listas compactas no mobile ---------- */
+  var procCards = d.querySelectorAll('.pcard');
+  var procMobile = W.matchMedia('(max-width: 980px)');
+  function syncProcCard(card) {
+    var button = card.querySelector('[data-proc-more]');
+    if (!button) return;
+    var expanded = button.getAttribute('aria-expanded') === 'true';
+    var items = card.querySelectorAll('.pcard__list details');
+    items.forEach(function (item, i) { item.hidden = procMobile.matches && !expanded && i >= 3; });
+    button.textContent = expanded ? 'Mostrar menos' : 'Ver todos os ' + button.dataset.total + ' procedimentos';
+    if (W.ScrollTrigger) W.ScrollTrigger.refresh();
+  }
+  procCards.forEach(function (card) {
+    var button = card.querySelector('[data-proc-more]');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) card.querySelectorAll('.pcard__list details').forEach(function (item, i) { if (i >= 3) item.open = false; });
+      syncProcCard(card);
+      if (expanded) card.querySelector('.pcard__top').scrollIntoView({block:'nearest',behavior:'auto'});
+    });
+    syncProcCard(card);
+  });
+  function syncProcLayout() { procCards.forEach(syncProcCard); }
+  if (procMobile.addEventListener) procMobile.addEventListener('change',syncProcLayout);
+  else if (procMobile.addListener) procMobile.addListener(syncProcLayout);
+
+  /* ---------- barra fixa mobile: não cobre áreas de interação ---------- */
   var mbar = d.querySelector('[data-mbar]');
-  if (mbar && 'IntersectionObserver' in W) {
-    var vis = {};
-    var mio = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { vis[x.target.className] = x.isIntersecting; });
-      mbar.classList.toggle('is-hidden', Object.keys(vis).some(function (k) { return vis[k]; }) || (W.scrollY || 0) < 300);
-    }, { threshold: 0.15 });
-    ['.sim__card', '.contato__card', '.foot'].forEach(function (s) { var el = d.querySelector(s); if (el) mio.observe(el); });
-    W.addEventListener('scroll', function () { if ((W.scrollY || 0) < 300) mbar.classList.add('is-hidden'); }, { passive: true });
-    mbar.classList.add('is-hidden');
+  if (mbar) {
+    var mbarTargets = Array.prototype.slice.call(d.querySelectorAll('.hero, .sim__card, .cuidados, .contato__card, .foot'));
+    var mbarFrame = false;
+    function updateMbar() {
+      mbarFrame = false;
+      var h = W.innerHeight;
+      var obstruct = mbarTargets.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.top < h * .82 && r.bottom > h * .42;
+      });
+      var hide = obstruct || (W.scrollY || 0) < 300 || burger.getAttribute('aria-expanded') === 'true';
+      mbar.classList.toggle('is-hidden', hide);
+      mbar.querySelectorAll('a').forEach(function (a) { a.tabIndex = hide ? -1 : 0; });
+    }
+    function queueMbar() { if (!mbarFrame) { mbarFrame = true; W.requestAnimationFrame(updateMbar); } }
+    W.addEventListener('scroll', queueMbar, { passive: true });
+    W.addEventListener('resize', queueMbar, { passive: true });
+    burger.addEventListener('click', queueMbar);
+    updateMbar();
   }
 
   /* ---------- desenhos que se traçam ao aparecer ---------- */
