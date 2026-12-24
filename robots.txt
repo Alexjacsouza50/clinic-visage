@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://clinic-visage.vercel.app/sitemap.xml
